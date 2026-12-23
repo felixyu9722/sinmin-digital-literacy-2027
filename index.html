@@ -353,9 +353,9 @@
     /* ==================== CERTIFICATE MODAL & LANDSCAPE A4 PDF ==================== */
     .cert-modal {
       position: fixed; inset: 0; z-index: 500;
-      background: rgba(15, 23, 42, 0.78); backdrop-filter: blur(6px);
-      display: none; flex-direction: column; align-items: center; justify-content: center;
-      padding: 20px; overflow-y: auto;
+      background: rgba(15, 23, 42, 0.8); backdrop-filter: blur(6px);
+      display: none; flex-direction: column; align-items: center; justify-content: flex-start;
+      padding: 18px 20px 36px; overflow-y: auto;
     }
     .cert-modal.open { display: flex; }
 
@@ -382,11 +382,14 @@
       transform-origin: top center;
     }
 
-    @media screen and (max-width: 1180px) {
-      .cert-sheet { transform: scale(0.76); margin-bottom: -48mm; }
+    @media screen and (max-width: 1400px) {
+      .cert-sheet { transform: scale(0.8); margin-bottom: -40mm; }
     }
-    @media screen and (max-width: 860px) {
-      .cert-sheet { transform: scale(0.54); margin-bottom: -94mm; }
+    @media screen and (max-width: 1024px) {
+      .cert-sheet { transform: scale(0.65); margin-bottom: -72mm; }
+    }
+    @media screen and (max-width: 720px) {
+      .cert-sheet { transform: scale(0.45); margin-bottom: -112mm; }
     }
 
     /* Ornate Vector Border SVG Layer */
@@ -841,6 +844,8 @@
   </div>
 </div>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script>
   // ==================== TEACHER CONFIG (GOOGLE SHEET / FORM) ====================
   const SUBMISSION_CONFIG = {
@@ -1199,6 +1204,72 @@
     el.innerHTML = msg;
   }
 
+  function populateCertificateDom(p) {
+    const today = new Date().toISOString().slice(0, 10);
+    document.getElementById('cert-name').textContent = p.name || '新民同学';
+    document.getElementById('cert-meta').textContent = `班级：${p.className || '2027 级'}${p.studentId ? ' ｜ 学号：' + p.studentId : ''}${p.gmail ? ' ｜ 邮箱：' + p.gmail : ''}`;
+    document.getElementById('cert-date').textContent = today;
+    document.getElementById('cert-serial').textContent = currentCertSerial;
+    document.getElementById('cert-scores').innerHTML = `
+      <span class="cert-score-pill gold">🏅 ${p.tier}</span>
+      <span class="cert-score-pill">🎖️ 徽章 ${p.badgesCount} / 5</span>
+      <span class="cert-score-pill">🎮 游戏总分 ${p.totalGame} / 220</span>
+      <span class="cert-score-pill">🧭 自主力体检 ${p.checkScore} / 25</span>
+    `;
+  }
+
+  async function renderExactCertPdfBase64(p) {
+    if (!window.html2canvas || !window.jspdf) return '';
+    try {
+      populateCertificateDom(p);
+      const modal = document.getElementById('cert-modal');
+      const sheet = document.getElementById('cert-sheet');
+      const wasOpen = modal.classList.contains('open');
+
+      // Temporarily render off-screen at exact full 1:1 scale for crisp capture
+      const prevStyle = {
+        display: modal.style.display,
+        visibility: modal.style.visibility,
+        opacity: modal.style.opacity,
+        transform: sheet.style.transform,
+        marginBottom: sheet.style.marginBottom
+      };
+      if (!wasOpen) {
+        modal.style.display = 'flex';
+        modal.style.visibility = 'hidden';
+        modal.style.opacity = '0';
+      }
+      sheet.style.transform = 'none';
+      sheet.style.marginBottom = '0';
+      await new Promise(r => setTimeout(r, 80));
+
+      const canvas = await window.html2canvas(sheet, {
+        scale: 2,
+        useCORS: true,
+        backgroundColor: '#fffef9',
+        logging: false
+      });
+
+      // Restore styles
+      sheet.style.transform = prevStyle.transform;
+      sheet.style.marginBottom = prevStyle.marginBottom;
+      if (!wasOpen) {
+        modal.style.display = prevStyle.display;
+        modal.style.visibility = prevStyle.visibility;
+        modal.style.opacity = prevStyle.opacity;
+      }
+
+      const imgData = canvas.toDataURL('image/jpeg', 0.92);
+      const { jsPDF } = window.jspdf;
+      const pdf = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4' });
+      pdf.addImage(imgData, 'JPEG', 0, 0, 297, 210);
+      const dataUri = pdf.output('datauristring');
+      return dataUri.split(',')[1] || '';
+    } catch (e) {
+      return '';
+    }
+  }
+
   async function submitToGoogleSheet() {
     const payload = buildPayload();
     if (!payload.name || !payload.className) {
@@ -1217,14 +1288,17 @@
     }
 
     const btn = document.getElementById('submit-btn');
-    btn.disabled = true; btn.textContent = '⏳ 正在提交并寄送 Gmail...';
+    btn.disabled = true; btn.textContent = '⏳ 正在生成证书并寄送至 Gmail...';
     try {
+      const pdfB64 = await renderExactCertPdfBase64(payload);
+      if (pdfB64) payload.certPdfBase64 = pdfB64;
+
       await fetch(SUBMISSION_CONFIG.APPS_SCRIPT_URL, {
         method: 'POST', mode: 'no-cors',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)
       });
-      showStatus(`✅ 提交成功！成绩已记录至老师表格，并已将一份完整作答副本发送至 <strong>${payload.gmail}</strong>（请检查收件箱或垃圾邮件箱）。`, 'ok');
+      showStatus(`✅ 提交成功！成绩已记录至老师表格，并已将<strong>同款高清 PDF 通关证书 + 作答副本</strong>发送至 <strong>${payload.gmail}</strong>（请检查收件箱或垃圾邮件箱）。`, 'ok');
       fireConfetti(80); playSuccess();
     } catch (e) {
       showStatus('⚠️ 网络提交失败，请检查网络或点击「📋 复制我的作答记录」发给老师。', 'err');
@@ -1244,20 +1318,7 @@
   // ==================== CERTIFICATE MODAL ====================
   function openCertificateModal() {
     const p = buildPayload();
-    const today = new Date().toISOString().slice(0, 10);
-    const serial = currentCertSerial;
-
-    document.getElementById('cert-name').textContent = p.name || '新民同学';
-    document.getElementById('cert-meta').textContent = `班级：${p.className || '2027 级'}${p.studentId ? ' ｜ 学号：' + p.studentId : ''}${p.gmail ? ' ｜ 邮箱：' + p.gmail : ''}`;
-    document.getElementById('cert-date').textContent = today;
-    document.getElementById('cert-serial').textContent = serial;
-    document.getElementById('cert-scores').innerHTML = `
-      <span class="cert-score-pill gold">🏅 ${p.tier}</span>
-      <span class="cert-score-pill">🎖️ 徽章 ${p.badgesCount} / 5</span>
-      <span class="cert-score-pill">🎮 游戏总分 ${p.totalGame} / 220</span>
-      <span class="cert-score-pill">🧭 自主力体检 ${p.checkScore} / 25</span>
-    `;
-
+    populateCertificateDom(p);
     document.getElementById('cert-modal').classList.add('open');
     fireConfetti(70); playSuccess();
   }

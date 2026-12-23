@@ -261,11 +261,18 @@ function doPost(e) {
         };
 
         try {
-          const pdfBlob = Utilities.newBlob(certHtml, 'text/html', 'certificate.html')
-            .getAs('application/pdf')
-            .setName(`2027_数字公民通关证书_${data.name || '学生'}.pdf`);
-          mailOpts.attachments = [pdfBlob];
-          pdfAttached = true;
+          if (data.certPdfBase64 && String(data.certPdfBase64).length > 200) {
+            const bytes = Utilities.base64Decode(data.certPdfBase64);
+            const pdfBlob = Utilities.newBlob(bytes, 'application/pdf', `2027_数字公民通关证书_${data.name || '学生'}.pdf`);
+            mailOpts.attachments = [pdfBlob];
+            pdfAttached = true;
+          } else {
+            const pdfBlob = Utilities.newBlob(certHtml, 'text/html', 'certificate.html')
+              .getAs('application/pdf')
+              .setName(`2027_数字公民通关证书_${data.name || '学生'}.pdf`);
+            mailOpts.attachments = [pdfBlob];
+            pdfAttached = true;
+          }
         } catch (pdfErr) {
           errors.push('PdfError: ' + pdfErr.toString());
         }
