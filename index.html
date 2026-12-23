@@ -1161,6 +1161,8 @@
   }
 
   // ==================== BUILD SUMMARY & SUBMIT TO GOOGLE SHEET + GMAIL ====================
+  let currentCertSerial = `CERT-SMAS-2027-${Math.random().toString(36).slice(2, 6).toUpperCase()}`;
+
   function buildPayload() {
     const name = document.getElementById('stu-name').value.trim();
     const className = document.getElementById('stu-class').value.trim();
@@ -1173,6 +1175,7 @@
 
     const answersPlain = [
       `姓名：${name || '未填'}｜班级：${className || '未填'}｜学号：${studentId || '-'}｜Gmail：${gmail || '未填'}`,
+      `证书编号：${currentCertSerial}`,
       `徽章：${badgesCount}/5｜游戏总分：${totalGame}/220｜自主力体检：${checkScore}/25（${tier}）`,
       `• 防骗找茬 (${state.scores.phish}/60)：${state.log.phish.join(' | ') || '未完成'}`,
       `• AI 红绿灯 (${state.scores.ai}/80)：${state.log.ai.join(' | ') || '未完成'}`,
@@ -1185,6 +1188,7 @@
       scorePhish: state.scores.phish, scoreAI: state.scores.ai,
       scoreFact: state.scores.fact, scoreReply: state.scores.reply,
       totalGame, checkScore, tier, answersPlain,
+      certSerial: currentCertSerial,
       answersSummary: JSON.stringify(state.log)
     };
   }
@@ -1241,7 +1245,7 @@
   function openCertificateModal() {
     const p = buildPayload();
     const today = new Date().toISOString().slice(0, 10);
-    const serial = `CERT-SMAS-2027-${Math.random().toString(36).slice(2, 6).toUpperCase()}`;
+    const serial = currentCertSerial;
 
     document.getElementById('cert-name').textContent = p.name || '新民同学';
     document.getElementById('cert-meta').textContent = `班级：${p.className || '2027 级'}${p.studentId ? ' ｜ 学号：' + p.studentId : ''}${p.gmail ? ' ｜ 邮箱：' + p.gmail : ''}`;
