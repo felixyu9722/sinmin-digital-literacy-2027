@@ -15,12 +15,13 @@
       --blue-50: #eff6ff;
       --amber: #d97706;
       --amber-50: #fffbeb;
+      --gold: #c8963e;
+      --gold-light: #e7c26a;
       --red: #dc2626;
       --red-50: #fef2f2;
       --green: #059669;
       --green-50: #ecfdf5;
       --violet: #7c3aed;
-      --violet-50: #f5f3ff;
       --navy: #0f172a;
       --text: #1e293b;
       --muted: #475569;
@@ -40,23 +41,16 @@
       line-height: 1.62;
       font-size: 15px;
       overflow-x: hidden;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
     }
 
-    /* Projection / Big-Text Mode for Classroom */
-    body.projector-mode {
-      font-size: 18px;
-    }
+    body.projector-mode { font-size: 18px; }
     body.projector-mode .container { max-width: 1360px; }
     body.projector-mode .game-prompt-box { font-size: 1.08em; }
     body.projector-mode .opt-btn, body.projector-mode .judge-btn { font-size: 1.05em; padding: 14px 20px; }
 
-    /* Confetti Canvas */
-    #confetti-canvas {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 9999;
-    }
+    #confetti-canvas { position: fixed; inset: 0; pointer-events: none; z-index: 9999; }
 
     /* ==================== HERO ==================== */
     .hero {
@@ -67,7 +61,6 @@
       overflow: hidden;
       border-bottom: 5px solid #f59e0b;
     }
-
     .hero::before {
       content: "";
       position: absolute;
@@ -78,282 +71,102 @@
       background-size: 36px 36px;
       pointer-events: none;
     }
-
-    .hero-inner {
-      max-width: 1180px;
-      margin: 0 auto;
-      position: relative;
-      z-index: 1;
-    }
-
-    .hero-top-row {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .pill-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .hero-inner { max-width: 1180px; margin: 0 auto; position: relative; z-index: 1; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
     .h-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 12px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-      background: rgba(255,255,255,0.14);
-      border: 1px solid rgba(255,255,255,0.28);
-      color: #ccfbf1;
+      display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 999px;
+      font-size: 12px; font-weight: 700; background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.28); color: #ccfbf1;
     }
     .h-pill.gold { background: rgba(245,158,11,0.24); border-color: rgba(252,211,77,0.5); color: #fde68a; }
-
-    .hero h1 {
-      font-size: clamp(26px, 3.6vw, 42px);
-      font-weight: 900;
-      line-height: 1.2;
-      margin-bottom: 8px;
-      letter-spacing: 0.4px;
-    }
-
-    .hero-sub {
-      font-size: 16.5px;
-      color: #e0f2fe;
-      max-width: 820px;
-      margin-bottom: 18px;
-    }
-
+    .hero h1 { font-size: clamp(26px, 3.6vw, 42px); font-weight: 900; line-height: 1.2; margin-bottom: 8px; }
+    .hero-sub { font-size: 16.5px; color: #e0f2fe; max-width: 820px; margin-bottom: 18px; }
     .hero-tagline {
-      display: inline-flex;
-      flex-wrap: wrap;
-      gap: 10px 18px;
-      background: rgba(6, 40, 42, 0.52);
-      border: 1px solid rgba(94, 234, 212, 0.35);
-      border-radius: 12px;
-      padding: 10px 16px;
-      font-size: 13.5px;
-      color: #f0fdfa;
+      display: inline-flex; flex-wrap: wrap; gap: 10px 18px;
+      background: rgba(6, 40, 42, 0.52); border: 1px solid rgba(94, 234, 212, 0.35);
+      border-radius: 12px; padding: 10px 16px; font-size: 13.5px; color: #f0fdfa;
     }
-
     .hero-tagline strong { color: #fde68a; }
 
     /* ==================== STICKY PASSPORT BAR ==================== */
     .sticky-bar {
-      position: sticky;
-      top: 0;
-      z-index: 90;
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
-      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+      position: sticky; top: 0; z-index: 90;
+      background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border); box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
     }
-
     .sticky-inner {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 9px 20px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
+      max-width: 1180px; margin: 0 auto; padding: 9px 20px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
     }
-
-    .stamp-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 6px;
-    }
-
+    .stamp-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
     .stamp {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      font-size: 12px;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: #f1f5f9;
-      color: #94a3b8;
-      border: 1px solid #e2e8f0;
+      display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 700;
+      padding: 4px 10px; border-radius: 999px; background: #f1f5f9; color: #64748b; border: 1px solid #cbd5e1;
       transition: all 0.28s ease;
     }
-
     .stamp.earned {
-      background: linear-gradient(135deg, #0d9488, #059669);
-      color: #ffffff;
-      border-color: #059669;
+      background: linear-gradient(135deg, #0d9488, #059669); color: #ffffff; border-color: #059669;
       box-shadow: 0 3px 10px rgba(5, 150, 105, 0.28);
-      transform: scale(1.03);
     }
-
     .score-chip {
-      font-size: 12.5px;
-      font-weight: 800;
-      color: var(--teal-900);
-      background: var(--teal-50);
-      border: 1px solid #99f6e4;
-      padding: 4px 11px;
-      border-radius: 999px;
+      font-size: 12.5px; font-weight: 800; color: var(--teal-900);
+      background: var(--teal-50); border: 1px solid #99f6e4; padding: 4px 11px; border-radius: 999px;
     }
-
-    .tool-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 6px;
-    }
-
+    .tool-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
     .mini-btn {
-      background: #ffffff;
-      border: 1px solid #cbd5e1;
-      color: var(--muted);
-      padding: 5px 10px;
-      border-radius: 8px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      font-family: inherit;
-      transition: all 0.15s ease;
+      background: #ffffff; border: 1px solid #cbd5e1; color: var(--muted);
+      padding: 5px 10px; border-radius: 8px; font-size: 12px; font-weight: 700;
+      cursor: pointer; font-family: inherit; transition: all 0.15s ease;
     }
     .mini-btn:hover { background: var(--teal-50); color: var(--teal-900); border-color: var(--teal-600); }
     .mini-btn.active { background: var(--navy); color: #ffffff; border-color: var(--navy); }
-
     .timer-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      background: #fffbeb;
-      border: 1px solid #fcd34d;
-      color: #92400e;
-      font-weight: 800;
-      font-size: 12.5px;
-      padding: 4px 10px;
-      border-radius: 8px;
-      cursor: pointer;
-      font-family: "Consolas", monospace;
+      display: inline-flex; align-items: center; gap: 5px; background: #fffbeb;
+      border: 1px solid #fcd34d; color: #92400e; font-weight: 800; font-size: 12.5px;
+      padding: 4px 10px; border-radius: 8px; cursor: pointer; font-family: "Consolas", monospace;
     }
     .timer-pill.urgent { background: #fef2f2; border-color: #fca5a5; color: #dc2626; animation: pulse 1s infinite; }
-
     @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.65; } }
 
-    /* ==================== CONTAINER & SECTIONS ==================== */
+    /* ==================== SECTIONS ==================== */
     .container {
-      max-width: 1180px;
-      margin: 24px auto 60px;
-      padding: 0 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 26px;
+      max-width: 1180px; margin: 24px auto 60px; padding: 0 20px;
+      display: flex; flex-direction: column; gap: 26px;
     }
-
     .section-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 26px 28px;
-      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.045);
+      background: var(--card); border: 1px solid var(--border); border-radius: 18px;
+      padding: 26px 28px; box-shadow: 0 10px 30px rgba(15, 23, 42, 0.045);
     }
-
     .sec-head {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      padding-bottom: 14px;
-      margin-bottom: 18px;
-      border-bottom: 2px solid #f1f5f9;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+      padding-bottom: 14px; margin-bottom: 18px; border-bottom: 2px solid #f1f5f9;
     }
-
     .sec-head-left { display: flex; align-items: center; gap: 12px; }
     .sec-icon {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, #0d9488, #2563eb);
-      color: #ffffff;
-      font-size: 21px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
+      width: 44px; height: 44px; border-radius: 12px;
+      background: linear-gradient(135deg, #0d9488, #2563eb); color: #ffffff;
+      font-size: 21px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
-    .sec-kicker {
-      font-size: 11.5px;
-      font-weight: 800;
-      color: var(--teal-700);
-      letter-spacing: 0.8px;
-      text-transform: uppercase;
-    }
+    .sec-kicker { font-size: 11.5px; font-weight: 800; color: var(--teal-700); letter-spacing: 0.8px; text-transform: uppercase; }
     .sec-title { font-size: 21px; font-weight: 800; color: var(--navy); line-height: 1.25; }
-
     .time-badge {
-      font-size: 12px;
-      font-weight: 700;
-      padding: 4px 11px;
-      border-radius: 999px;
-      background: #eff6ff;
-      color: #1d4ed8;
-      border: 1px solid #bfdbfe;
+      font-size: 12px; font-weight: 700; padding: 4px 11px; border-radius: 999px;
+      background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe;
     }
 
-    /* ==================== SECTION 1: TIME SIMULATOR ==================== */
-    .sim-grid {
-      display: grid;
-      grid-template-columns: 1fr 1.15fr;
-      gap: 20px;
-      align-items: center;
-    }
+    /* ==================== PART 1: SIMULATOR ==================== */
+    .sim-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 20px; align-items: center; }
     @media (max-width: 820px) { .sim-grid { grid-template-columns: 1fr; } }
-
     .sim-control {
       background: linear-gradient(135deg, #f0fdfa, #eff6ff);
-      border: 1.5px solid #99f6e4;
-      border-radius: 14px;
-      padding: 20px;
+      border: 1.5px solid #99f6e4; border-radius: 14px; padding: 20px;
     }
-
-    .sim-value {
-      font-size: 38px;
-      font-weight: 900;
-      color: var(--teal-900);
-      line-height: 1.1;
-      margin: 8px 0 12px;
-    }
+    .sim-value { font-size: 38px; font-weight: 900; color: var(--teal-900); line-height: 1.1; margin: 8px 0 12px; }
     .sim-value span { font-size: 16px; font-weight: 700; color: var(--muted); }
-
-    input[type="range"].sim-slider {
-      width: 100%;
-      accent-color: #0d9488;
-      height: 8px;
-      cursor: pointer;
-    }
-
-    .sim-ticks {
-      display: flex;
-      justify-content: space-between;
-      font-size: 11.5px;
-      color: var(--subtle);
-      margin-top: 6px;
-      font-weight: 600;
-    }
-
-    .sim-stats {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-    }
-
-    .stat-tile {
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px 16px;
-    }
+    input[type="range"].sim-slider { width: 100%; accent-color: #0d9488; height: 8px; cursor: pointer; }
+    .sim-ticks { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--subtle); margin-top: 6px; font-weight: 600; }
+    .sim-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .stat-tile { background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
     .stat-tile .st-num { font-size: 24px; font-weight: 900; color: var(--navy); line-height: 1.15; }
     .stat-tile .st-num.warn { color: #d97706; }
     .stat-tile .st-num.teal { color: #0d9488; }
@@ -362,346 +175,299 @@
     .stat-tile .st-lbl { font-size: 12.5px; color: var(--muted); margin-top: 2px; font-weight: 600; }
 
     .primary-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      background: linear-gradient(135deg, #0d9488, #2563eb);
-      color: #ffffff;
-      border: none;
-      padding: 10px 18px;
-      border-radius: 10px;
-      font-size: 14px;
-      font-weight: 800;
-      cursor: pointer;
-      font-family: inherit;
-      transition: transform 0.14s ease, filter 0.14s ease;
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      background: linear-gradient(135deg, #0d9488, #2563eb); color: #ffffff;
+      border: none; padding: 10px 18px; border-radius: 10px; font-size: 14px; font-weight: 800;
+      cursor: pointer; font-family: inherit; transition: transform 0.14s ease, filter 0.14s ease;
+      text-decoration: none;
     }
     .primary-btn:hover { transform: translateY(-1px); filter: brightness(1.06); }
     .primary-btn.amber { background: linear-gradient(135deg, #f59e0b, #ea580c); }
+    .primary-btn.green { background: linear-gradient(135deg, #059669, #0d9488); }
+    .primary-btn.outline { background: rgba(255,255,255,0.12); border: 1.5px solid rgba(255,255,255,0.4); color: #ffffff; }
+    .primary-btn:disabled { opacity: 0.6; cursor: not-allowed; }
 
-    /* ==================== SECTION 2: FLIP KNOWLEDGE CARDS ==================== */
-    .cards-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
-    }
+    /* ==================== PART 2: FLIP CARDS ==================== */
+    .cards-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
     @media (max-width: 900px) { .cards-grid { grid-template-columns: repeat(2, 1fr); } }
     @media (max-width: 600px) { .cards-grid { grid-template-columns: 1fr; } }
-
-    .flip-card {
-      perspective: 1000px;
-      min-height: 185px;
-      cursor: pointer;
-    }
-
+    .flip-card { perspective: 1000px; min-height: 185px; cursor: pointer; }
     .flip-inner {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      min-height: 185px;
-      transition: transform 0.55s cubic-bezier(.22,.61,.36,1);
-      transform-style: preserve-3d;
+      position: relative; width: 100%; height: 100%; min-height: 185px;
+      transition: transform 0.55s cubic-bezier(.22,.61,.36,1); transform-style: preserve-3d;
     }
-
     .flip-card.flipped .flip-inner { transform: rotateY(180deg); }
-
     .flip-face {
-      position: absolute;
-      inset: 0;
-      backface-visibility: hidden;
-      border-radius: 14px;
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      border: 1.5px solid var(--border);
+      position: absolute; inset: 0; backface-visibility: hidden; border-radius: 14px; padding: 18px;
+      display: flex; flex-direction: column; justify-content: space-between; border: 1.5px solid var(--border);
     }
-
-    .flip-front {
-      background: linear-gradient(160deg, #ffffff 0%, #f8fafc 100%);
-      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.04);
-    }
+    .flip-front { background: linear-gradient(160deg, #ffffff 0%, #f8fafc 100%); box-shadow: 0 6px 16px rgba(15, 23, 42, 0.04); }
     .fc-1 .flip-front { border-top: 4px solid #2563eb; }
     .fc-2 .flip-front { border-top: 4px solid #0d9488; }
     .fc-3 .flip-front { border-top: 4px solid #dc2626; }
     .fc-4 .flip-front { border-top: 4px solid #d97706; }
     .fc-5 .flip-front { border-top: 4px solid #7c3aed; }
     .fc-6 .flip-front { border-top: 4px solid #059669; }
-
     .flip-back {
-      background: linear-gradient(135deg, #0f3d3e 0%, #1e3a8a 100%);
-      color: #f8fafc;
-      transform: rotateY(180deg);
-      border-color: #0d9488;
-      font-size: 13.2px;
-      line-height: 1.55;
-      justify-content: center;
-      gap: 6px;
+      background: linear-gradient(135deg, #0f3d3e 0%, #1e3a8a 100%); color: #f8fafc;
+      transform: rotateY(180deg); border-color: #0d9488; font-size: 13.2px; line-height: 1.55;
+      justify-content: center; gap: 6px;
     }
     .flip-back strong { color: #fde68a; }
-
     .fc-emoji { font-size: 28px; margin-bottom: 4px; }
     .fc-title { font-size: 16px; font-weight: 800; color: var(--navy); }
     .fc-en { font-size: 12px; font-weight: 700; color: var(--teal-700); margin-top: 2px; }
     .fc-hint { font-size: 11.5px; color: var(--subtle); font-weight: 600; display: flex; justify-content: space-between; }
 
-    /* ==================== SECTION 3: 4 MINI-GAMES ARCADE ==================== */
-    .game-tabs {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-      margin-bottom: 18px;
-    }
+    /* ==================== PART 3: GAMES ==================== */
+    .game-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 18px; }
     @media (max-width: 820px) { .game-tabs { grid-template-columns: repeat(2, 1fr); } }
-
     .gtab {
-      background: #f8fafc;
-      border: 1.5px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-      text-align: left;
-      cursor: pointer;
-      font-family: inherit;
-      transition: all 0.16s ease;
+      background: #f8fafc; border: 1.5px solid var(--border); border-radius: 12px;
+      padding: 12px; text-align: left; cursor: pointer; font-family: inherit; transition: all 0.16s ease;
     }
     .gtab:hover { background: var(--teal-50); border-color: var(--teal-600); }
     .gtab.active {
-      background: linear-gradient(135deg, #0f3d3e, #0f766e);
-      color: #ffffff;
-      border-color: #0f3d3e;
+      background: linear-gradient(135deg, #0f3d3e, #0f766e); color: #ffffff; border-color: #0f3d3e;
       box-shadow: 0 8px 18px rgba(15, 61, 62, 0.22);
     }
     .gtab .gt-top { display: flex; justify-content: space-between; align-items: center; font-weight: 800; font-size: 13.8px; margin-bottom: 2px; }
     .gtab .gt-sub { font-size: 11.8px; opacity: 0.8; }
     .gtab.active .gt-sub { color: #ccfbf1; }
-
     .game-panel { display: none; }
     .game-panel.active { display: block; animation: fadeIn 0.25s ease; }
-
     @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
-
-    .game-status-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 14px;
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--muted);
-    }
-
-    .prog-track {
-      flex: 1;
-      min-width: 160px;
-      height: 10px;
-      background: #e2e8f0;
-      border-radius: 999px;
-      overflow: hidden;
-    }
-    .prog-fill {
-      height: 100%;
-      background: linear-gradient(90deg, #0d9488, #2563eb);
-      transition: width 0.3s ease;
-      border-radius: 999px;
-    }
-
-    .game-prompt-box {
-      background: #f8fafc;
-      border: 1.5px solid #cbd5e1;
-      border-radius: 14px;
-      padding: 20px 22px;
-      margin-bottom: 14px;
-    }
-
-    .mock-msg {
-      background: #ffffff;
-      border: 1px solid #cbd5e1;
-      border-left: 5px solid #2563eb;
-      border-radius: 10px;
-      padding: 14px 16px;
-      margin-top: 10px;
-      font-size: 14.5px;
-      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
-    }
+    .game-status-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; font-size: 13px; font-weight: 700; color: var(--muted); }
+    .prog-track { flex: 1; min-width: 160px; height: 10px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+    .prog-fill { height: 100%; background: linear-gradient(90deg, #0d9488, #2563eb); transition: width 0.3s ease; border-radius: 999px; }
+    .game-prompt-box { background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 14px; padding: 20px 22px; margin-bottom: 14px; }
+    .mock-msg { background: #ffffff; border: 1px solid #cbd5e1; border-left: 5px solid #2563eb; border-radius: 10px; padding: 14px 16px; margin-top: 10px; font-size: 14.5px; }
     .mock-meta { font-size: 12px; color: var(--subtle); margin-bottom: 6px; font-weight: 700; }
     .mock-link { color: #2563eb; text-decoration: underline; word-break: break-all; font-family: "Consolas", monospace; }
-
-    .judge-row {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-    }
+    .judge-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
     .judge-row.three { grid-template-columns: repeat(3, 1fr); }
     @media (max-width: 680px) { .judge-row, .judge-row.three { grid-template-columns: 1fr; } }
-
-    .judge-btn {
-      padding: 14px 16px;
-      border-radius: 12px;
-      border: 2px solid transparent;
-      font-size: 15px;
-      font-weight: 800;
-      cursor: pointer;
-      font-family: inherit;
-      transition: transform 0.12s ease, box-shadow 0.12s ease;
-    }
+    .judge-btn { padding: 14px 16px; border-radius: 12px; border: 2px solid transparent; font-size: 15px; font-weight: 800; cursor: pointer; font-family: inherit; transition: transform 0.12s ease; }
     .judge-btn:hover:not(:disabled) { transform: translateY(-2px); }
     .judge-btn:disabled { opacity: 0.65; cursor: not-allowed; }
-
     .jb-safe { background: var(--green-50); color: #065f46; border-color: #6ee7b7; }
     .jb-scam { background: var(--red-50); color: #991b1b; border-color: #fca5a5; }
     .jb-amber { background: var(--amber-50); color: #92400e; border-color: #fcd34d; }
-
     .opt-list { display: flex; flex-direction: column; gap: 10px; }
-    .opt-btn {
-      text-align: left;
-      background: #ffffff;
-      border: 1.5px solid #cbd5e1;
-      border-radius: 11px;
-      padding: 12px 16px;
-      font-size: 14.2px;
-      font-weight: 600;
-      color: var(--text);
-      cursor: pointer;
-      font-family: inherit;
-      transition: all 0.14s ease;
-    }
+    .opt-btn { text-align: left; background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 11px; padding: 12px 16px; font-size: 14.2px; font-weight: 600; color: var(--text); cursor: pointer; font-family: inherit; }
     .opt-btn:hover:not(:disabled) { background: var(--blue-50); border-color: #60a5fa; }
     .opt-btn.correct { background: var(--green-50); border-color: #10b981; color: #065f46; font-weight: 800; }
     .opt-btn.wrong { background: var(--red-50); border-color: #ef4444; color: #991b1b; }
-
-    .feedback-box {
-      margin-top: 14px;
-      border-radius: 12px;
-      padding: 14px 18px;
-      font-size: 14px;
-      display: none;
-      animation: fadeIn 0.2s ease;
-    }
-    .feedback-box.show { display: block; }
+    .feedback-box { margin-top: 14px; border-radius: 12px; padding: 14px 18px; font-size: 14px; display: none; }
+    .feedback-box.show { display: block; animation: fadeIn 0.2s ease; }
     .feedback-box.ok { background: var(--green-50); border: 1.5px solid #6ee7b7; color: #064e3b; }
     .feedback-box.bad { background: var(--red-50); border: 1.5px solid #fca5a5; color: #7f1d1d; }
-
-    .game-done {
-      text-align: center;
-      padding: 28px 20px;
-      background: linear-gradient(135deg, #f0fdfa, #eff6ff);
-      border: 1.5px solid #99f6e4;
-      border-radius: 14px;
-    }
+    .game-done { text-align: center; padding: 28px 20px; background: linear-gradient(135deg, #f0fdfa, #eff6ff); border: 1.5px solid #99f6e4; border-radius: 14px; }
     .game-done h3 { font-size: 22px; color: var(--teal-900); margin-bottom: 6px; }
     .game-done p { color: var(--muted); margin-bottom: 14px; }
 
-    /* ==================== SECTION 4: SELF CHECK & PASSPORT ==================== */
-    .check-item {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      padding: 12px 14px;
-      border-bottom: 1px solid #f1f5f9;
-    }
+    /* ==================== PART 4: CHECKLIST + GOOGLE FORM CARD ==================== */
+    .check-item { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 14px; border-bottom: 1px solid #f1f5f9; }
     .check-item:last-child { border-bottom: none; }
     .check-text { flex: 1; min-width: 240px; }
     .check-text strong { color: var(--navy); }
     .check-text span { display: block; font-size: 12.5px; color: var(--subtle); }
-
     .rate-pills { display: flex; gap: 6px; }
     .rate-btn {
-      width: 36px;
-      height: 36px;
-      border-radius: 9px;
-      border: 1.5px solid #cbd5e1;
-      background: #ffffff;
-      font-weight: 800;
-      color: var(--muted);
-      cursor: pointer;
-      font-family: inherit;
-      transition: all 0.14s ease;
+      width: 36px; height: 36px; border-radius: 9px; border: 1.5px solid #cbd5e1;
+      background: #ffffff; font-weight: 800; color: var(--muted); cursor: pointer; font-family: inherit;
     }
     .rate-btn:hover { border-color: var(--teal-600); color: var(--teal-700); }
-    .rate-btn.sel {
-      background: linear-gradient(135deg, #0d9488, #2563eb);
-      color: #ffffff;
-      border-color: #0d9488;
-      transform: scale(1.06);
-    }
+    .rate-btn.sel { background: linear-gradient(135deg, #0d9488, #2563eb); color: #ffffff; border-color: #0d9488; transform: scale(1.06); }
 
+    /* Google-Form Styled Submission Card */
+    .gform-card {
+      margin-top: 22px;
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-top: 7px solid #0d9488;
+      border-radius: 16px;
+      padding: 24px 26px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+    }
+    .gform-head {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 10px;
+      padding-bottom: 14px; border-bottom: 1px solid var(--border); margin-bottom: 18px;
+    }
+    .gform-head h3 { font-size: 19px; font-weight: 800; color: var(--navy); margin-bottom: 3px; }
+    .gform-head p { font-size: 13.5px; color: var(--muted); }
+    .gform-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px 18px; margin-bottom: 18px;
+    }
+    @media (max-width: 720px) { .gform-grid { grid-template-columns: 1fr; } }
+    .f-group label {
+      display: block; font-size: 13.2px; font-weight: 800; color: var(--navy); margin-bottom: 5px;
+    }
+    .f-group label .req { color: #dc2626; margin-left: 2px; }
+    .f-group input {
+      width: 100%; padding: 11px 14px; border-radius: 10px; border: 1.5px solid #cbd5e1;
+      background: #ffffff; font-size: 14.5px; color: var(--navy); font-family: inherit; outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .f-group input:focus { border-color: #0d9488; box-shadow: 0 0 0 3px rgba(13,148,136,0.16); }
+    .f-hint { font-size: 12px; color: var(--subtle); margin-top: 4px; }
+
+    .gform-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .submit-status {
+      margin-top: 12px; font-size: 13.5px; font-weight: 700; padding: 10px 14px; border-radius: 10px; display: none;
+    }
+    .submit-status.show { display: block; }
+    .submit-status.ok { background: var(--green-50); color: #065f46; border: 1px solid #6ee7b7; }
+    .submit-status.info { background: var(--blue-50); color: #1e3a8a; border: 1px solid #bfdbfe; }
+    .submit-status.err { background: var(--red-50); color: #991b1b; border: 1px solid #fca5a5; }
+
+    /* Passport Summary Banner (Fixed Badge Contrast!) */
     .passport-wrap {
       margin-top: 20px;
       background: linear-gradient(135deg, #072b2d 0%, #0f3d3e 55%, #1e3a8a 100%);
-      color: #ffffff;
-      border-radius: 18px;
-      padding: 24px 26px;
-      border: 2px solid #f59e0b;
-      box-shadow: 0 16px 35px rgba(15, 23, 42, 0.22);
+      color: #ffffff; border-radius: 18px; padding: 22px 26px;
+      border: 2px solid #eab308; box-shadow: 0 16px 35px rgba(15, 23, 42, 0.22);
     }
-
     .passport-top {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      padding-bottom: 14px;
-      border-bottom: 1px solid rgba(255,255,255,0.2);
-      margin-bottom: 16px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+      padding-bottom: 14px; border-bottom: 1px solid rgba(255,255,255,0.18); margin-bottom: 16px;
     }
-
-    .passport-inputs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 16px;
-    }
-    .passport-inputs input {
-      padding: 9px 14px;
-      border-radius: 9px;
-      border: 1px solid rgba(255,255,255,0.3);
-      background: rgba(255,255,255,0.12);
-      color: #ffffff;
-      font-size: 14px;
-      font-family: inherit;
-      outline: none;
-    }
-    .passport-inputs input::placeholder { color: #cbd5e1; }
-
-    .passport-stats {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      margin-bottom: 14px;
-    }
+    .passport-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 14px; }
     @media (max-width: 640px) { .passport-stats { grid-template-columns: 1fr; } }
-
-    .p-stat {
-      background: rgba(255,255,255,0.1);
-      border: 1px solid rgba(255,255,255,0.18);
-      border-radius: 12px;
-      padding: 12px 14px;
-      text-align: center;
-    }
-    .p-stat .ps-val { font-size: 24px; font-weight: 900; color: #fde68a; }
+    .p-stat { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); border-radius: 12px; padding: 12px 14px; text-align: center; }
+    .p-stat .ps-val { font-size: 22px; font-weight: 900; color: #fde68a; }
     .p-stat .ps-lbl { font-size: 12px; color: #ccfbf1; }
 
-    .passport-badges {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 16px;
+    .passport-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .p-badge {
+      display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px;
+      font-size: 12.5px; font-weight: 700;
+      background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.24); color: #cbd5e1;
+    }
+    .p-badge.on {
+      background: linear-gradient(135deg, #10b981, #0d9488);
+      border-color: #6ee7b7; color: #ffffff;
+      box-shadow: 0 3px 12px rgba(16,185,129,0.35);
     }
 
-    footer {
-      text-align: center;
-      font-size: 13px;
-      color: var(--subtle);
-      padding: 16px 20px 42px;
+    /* ==================== CERTIFICATE MODAL & LANDSCAPE A4 PDF ==================== */
+    .cert-modal {
+      position: fixed; inset: 0; z-index: 500;
+      background: rgba(15, 23, 42, 0.78); backdrop-filter: blur(6px);
+      display: none; flex-direction: column; align-items: center; justify-content: center;
+      padding: 20px; overflow-y: auto;
     }
+    .cert-modal.open { display: flex; }
+
+    .cert-toolbar {
+      display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: center;
+      margin-bottom: 14px;
+      background: rgba(255,255,255,0.96); padding: 10px 18px; border-radius: 12px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.28);
+    }
+    .cert-toolbar span { font-size: 12.5px; color: var(--muted); font-weight: 600; }
+
+    /* Exact Landscape A4 Certificate (297mm x 210mm) */
+    .cert-sheet {
+      width: 297mm; height: 210mm;
+      background:
+        radial-gradient(circle at 12% 12%, rgba(20,184,166,0.08) 0%, transparent 38%),
+        radial-gradient(circle at 88% 88%, rgba(200,150,62,0.11) 0%, transparent 40%),
+        linear-gradient(135deg, #fffef9 0%, #f8fafc 55%, #f0fdfa 100%);
+      position: relative; overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.45);
+      display: flex; flex-direction: column; justify-content: space-between;
+      padding: 16mm 22mm 13mm 22mm;
+      color: #0f172a;
+      transform-origin: top center;
+    }
+
+    @media screen and (max-width: 1180px) {
+      .cert-sheet { transform: scale(0.76); margin-bottom: -48mm; }
+    }
+    @media screen and (max-width: 860px) {
+      .cert-sheet { transform: scale(0.54); margin-bottom: -94mm; }
+    }
+
+    /* Ornate Vector Border SVG Layer */
+    .cert-bg-svg {
+      position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0;
+    }
+
+    .cert-content {
+      position: relative; z-index: 2; height: 100%;
+      display: flex; flex-direction: column; justify-content: space-between; text-align: center;
+    }
+
+    .cert-school-zh {
+      font-size: 20pt; font-weight: 900; color: #0f3d3e; letter-spacing: 5px;
+    }
+    .cert-school-en {
+      font-size: 9pt; font-weight: 700; color: #b45309; letter-spacing: 2.5px; margin-top: 2px;
+    }
+    .cert-divider {
+      width: 120mm; height: 2px; margin: 7px auto 6px;
+      background: linear-gradient(90deg, transparent, #c8963e, #0d9488, #c8963e, transparent);
+    }
+    .cert-main-title {
+      font-size: 30pt; font-weight: 900; color: #0f172a; letter-spacing: 3px; line-height: 1.15;
+    }
+    .cert-sub-en {
+      font-size: 10pt; font-weight: 700; color: #0f766e; letter-spacing: 3px; margin-top: 3px;
+    }
+
+    .cert-present { font-size: 11pt; color: #475569; margin-top: 8px; }
+    .cert-recipient {
+      font-size: 36pt; font-weight: 900; color: #0f3d3e; letter-spacing: 4px;
+      border-bottom: 2px solid #c8963e; display: inline-block; padding: 0 26px 4px; margin: 4px auto 4px;
+    }
+    .cert-meta-line { font-size: 10.5pt; color: #334155; font-weight: 600; margin-top: 4px; }
+
+    .cert-body-text {
+      font-size: 11pt; color: #1e293b; max-width: 210mm; margin: 8px auto; line-height: 1.6;
+    }
+    .cert-scores-row {
+      display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin: 6px 0;
+    }
+    .cert-score-pill {
+      background: rgba(15, 61, 62, 0.06); border: 1px solid rgba(15, 61, 62, 0.25);
+      border-radius: 999px; padding: 4px 13px; font-size: 9.2pt; font-weight: 700; color: #0f3d3e;
+    }
+    .cert-score-pill.gold {
+      background: #fffbeb; border-color: #d97706; color: #92400e;
+    }
+
+    .cert-bottom {
+      display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; gap: 20px; padding-top: 6px;
+    }
+    .cert-sig { text-align: center; }
+    .cert-sig-line { width: 62mm; border-top: 1.5px solid #334155; margin: 0 auto 5px; }
+    .cert-sig-name { font-size: 10pt; font-weight: 800; color: #0f172a; }
+    .cert-sig-role { font-size: 8.5pt; color: #64748b; }
+    .cert-seal-svg { width: 34mm; height: 34mm; }
+
+    .cert-serial {
+      position: absolute; bottom: 5mm; right: 12mm; font-size: 7.5pt; color: #64748b;
+      font-family: "Consolas", monospace; z-index: 3;
+    }
+
+    footer { text-align: center; font-size: 13px; color: var(--subtle); padding: 16px 20px 42px; }
     footer a { color: var(--teal-700); text-decoration: none; font-weight: 700; }
-    footer a:hover { text-decoration: underline; }
+
+    /* ==================== PRINT ONLY THE CERTIFICATE ==================== */
+    @page { size: A4 landscape; margin: 0; }
+    @media print {
+      body > *:not(#cert-modal) { display: none !important; }
+      #cert-modal {
+        display: flex !important; position: static; background: none; padding: 0; margin: 0;
+        overflow: visible;
+      }
+      .cert-toolbar { display: none !important; }
+      .cert-sheet {
+        transform: none !important; margin: 0 !important; box-shadow: none !important;
+        width: 297mm; height: 210mm;
+      }
+    }
   </style>
 </head>
 <body>
@@ -711,15 +477,13 @@
 <!-- ==================== HERO ==================== -->
 <header class="hero">
   <div class="hero-inner">
-    <div class="hero-top-row">
-      <div class="pill-row">
-        <span class="h-pill">🇲🇾 亚罗士打新民独中 · 电脑资讯科 &amp; 电脑资讯社</span>
-        <span class="h-pill gold">🎓 2027 新生必上互动课堂 · Digital Literacy</span>
-      </div>
+    <div class="pill-row">
+      <span class="h-pill">🇲🇾 亚罗士打新民独中 · 电脑资讯科 &amp; 电脑资讯社</span>
+      <span class="h-pill gold">🎓 2027 新生必上互动课堂 · Digital Literacy</span>
     </div>
     <h1>2027 数字素养必修课：互动闯关与数字护照</h1>
     <p class="hero-sub">
-      用 1 堂课玩转 <strong>专注力主权 · 大马防骗 · 谣言粉碎 · 校园 AI 红绿灯 · 网络礼仪</strong>，边闯关边盖满 5 枚徽章，生成专属你的「2027 数字公民通关护照」！
+      用 1 堂课玩转 <strong>专注力主权 · 大马防骗 · 谣言粉碎 · 校园 AI 红绿灯 · 网络礼仪</strong>，完成闯关并填写 Gmail 保留作答副本，即可输出专属 <strong>PDF 通关证书</strong>！
     </p>
     <div class="hero-tagline">
       <span>🧭 <strong>Own Your Tech, Don’t Let Tech Own You.</strong></span>
@@ -729,7 +493,7 @@
   </div>
 </header>
 
-<!-- ==================== STICKY PASSPORT & TEACHER BAR ==================== -->
+<!-- ==================== STICKY PASSPORT BAR ==================== -->
 <nav class="sticky-bar">
   <div class="sticky-inner">
     <div class="stamp-row">
@@ -741,7 +505,7 @@
       <span class="score-chip">🏆 积分：<span id="total-score">0</span></span>
     </div>
     <div class="tool-row">
-      <button class="timer-pill" id="timer-btn" onclick="cycleTimer()" title="点击切换/启动课堂倒计时">⏱️ <span id="timer-disp">10:00</span></button>
+      <button class="timer-pill" id="timer-btn" onclick="cycleTimer()">⏱️ <span id="timer-disp">10:00</span></button>
       <button class="mini-btn" id="proj-btn" onclick="toggleProjector()">🖥️ 投屏大字</button>
       <button class="mini-btn active" id="snd-btn" onclick="toggleSound()">🔊 音效开</button>
     </div>
@@ -750,8 +514,8 @@
 
 <main class="container">
 
-  <!-- ==================== 1. TIME SIMULATOR ==================== -->
-  <section class="section-card" id="sec-sim">
+  <!-- 1. TIME SIMULATOR -->
+  <section class="section-card">
     <div class="sec-head">
       <div class="sec-head-left">
         <div class="sec-icon">⏱️</div>
@@ -762,169 +526,84 @@
       </div>
       <span class="time-badge">建议 5 分钟</span>
     </div>
-
     <div class="sim-grid">
       <div class="sim-control">
         <div style="font-size:13.5px; font-weight:700; color:var(--teal-900);">如果每天无目的刷短视频 / 漫无目的滑手机：</div>
         <div class="sim-value"><span id="sim-hrs">3.0</span> <span>小时 / 天</span></div>
         <input type="range" class="sim-slider" id="sim-slider" min="0.5" max="8" step="0.5" value="3" oninput="updateSim()" />
-        <div class="sim-ticks">
-          <span>0.5h</span><span>2h</span><span>4h</span><span>6h</span><span>8h</span>
-        </div>
+        <div class="sim-ticks"><span>0.5h</span><span>2h</span><span>4h</span><span>6h</span><span>8h</span></div>
         <div style="margin-top:14px;">
-          <button class="primary-btn" onclick="claimTimeStamp()">✅ 我记住了！盖下「时间觉醒」徽章</button>
+          <button class="primary-btn" onclick="earnStamp('time')">✅ 我记住了！盖下「时间觉醒」徽章</button>
         </div>
       </div>
-
       <div class="sim-stats">
-        <div class="stat-tile">
-          <div class="st-num warn" id="sim-year-hrs">1,095</div>
-          <div class="st-lbl">一年蒸发的总小时数</div>
-        </div>
-        <div class="stat-tile">
-          <div class="st-num blue" id="sim-days">68 天</div>
-          <div class="st-lbl">相当于白白过掉的清醒天数</div>
-        </div>
-        <div class="stat-tile">
-          <div class="st-num teal" id="sim-books">27 本</div>
-          <div class="st-lbl">换算成可深度读完的好书</div>
-        </div>
-        <div class="stat-tile">
-          <div class="st-num violet" id="sim-proj">18 个</div>
-          <div class="st-lbl">换算成可做完的创意/科技作品</div>
-        </div>
+        <div class="stat-tile"><div class="st-num warn" id="sim-year-hrs">1,095</div><div class="st-lbl">一年蒸发的总小时数</div></div>
+        <div class="stat-tile"><div class="st-num blue" id="sim-days">68 天</div><div class="st-lbl">相当于白白过掉的清醒天数</div></div>
+        <div class="stat-tile"><div class="st-num teal" id="sim-books">27 本</div><div class="st-lbl">换算成可深度读完的好书</div></div>
+        <div class="stat-tile"><div class="st-num violet" id="sim-proj">18 个</div><div class="st-lbl">换算成可做完的创意/科技作品</div></div>
       </div>
     </div>
   </section>
 
-  <!-- ==================== 2. 6 CORE FLIP CARDS ==================== -->
-  <section class="section-card" id="sec-cards">
+  <!-- 2. 6 FLIP CARDS -->
+  <section class="section-card">
     <div class="sec-head">
       <div class="sec-head-left">
         <div class="sec-icon">🧭</div>
         <div>
-          <div class="sec-kicker">Part 02 · 2027 核心素养精讲（点击卡片翻转查看要诀）</div>
+          <div class="sec-kicker">Part 02 · 2027 核心素养精讲（点击卡片翻转）</div>
           <h2 class="sec-title">6 大必修科技素养卡片</h2>
         </div>
       </div>
       <span class="time-badge">建议 10 分钟</span>
     </div>
-
     <div class="cards-grid">
-      <div class="flip-card fc-1" onclick="flipCard(this)">
+      <div class="flip-card fc-1" onclick="this.classList.toggle('flipped'); playTone(580,0.06);">
         <div class="flip-inner">
-          <div class="flip-face flip-front">
-            <div>
-              <div class="fc-emoji">⚡</div>
-              <div class="fc-title">专注力主权</div>
-              <div class="fc-en">Autopilot vs Creator Mode</div>
-            </div>
-            <div class="fc-hint"><span>注意力经济怎么留住你？</span><span>点击翻转 ↻</span></div>
-          </div>
-          <div class="flip-face flip-back">
-            <strong>“If the app is free, your attention is the product.”</strong>
-            <div>坚持 <strong>Create Before You Consume</strong>：起床前 20 分钟和写作业时开启 Focus 勿扰模式，先完成主任务再安心娱乐！</div>
-          </div>
+          <div class="flip-face flip-front"><div><div class="fc-emoji">⚡</div><div class="fc-title">专注力主权</div><div class="fc-en">Autopilot vs Creator Mode</div></div><div class="fc-hint"><span>注意力经济怎么留住你？</span><span>点击翻转 ↻</span></div></div>
+          <div class="flip-face flip-back"><strong>“If the app is free, your attention is the product.”</strong><div>坚持 <strong>Create Before You Consume</strong>：起床前 20 分钟和写作业时开启 Focus 勿扰，先完成主任务再安心娱乐！</div></div>
         </div>
       </div>
-
-      <div class="flip-card fc-2" onclick="flipCard(this)">
+      <div class="flip-card fc-2" onclick="this.classList.toggle('flipped'); playTone(580,0.06);">
         <div class="flip-inner">
-          <div class="flip-face flip-front">
-            <div>
-              <div class="fc-emoji">😴</div>
-              <div class="fc-title">数字健康与睡眠</div>
-              <div class="fc-en">Digital Wellbeing</div>
-            </div>
-            <div class="fc-hint"><span>为什么越刷越累越焦虑？</span><span>点击翻转 ↻</span></div>
-          </div>
-          <div class="flip-face flip-back">
-            <div>• 睡前蓝光与刺激信息会偷走深度睡眠，第二天记不住课本。</div>
-            <div>• 别拿自己的日常去比别人的 <strong>Highlight Reel（精修高光）</strong>。</div>
-            <div>• 护眼公式：<strong>20-20-20</strong>（每 20 分钟远眺 20 英尺 20 秒）。</div>
-          </div>
+          <div class="flip-face flip-front"><div><div class="fc-emoji">😴</div><div class="fc-title">数字健康与睡眠</div><div class="fc-en">Digital Wellbeing</div></div><div class="fc-hint"><span>为什么越刷越累越焦虑？</span><span>点击翻转 ↻</span></div></div>
+          <div class="flip-face flip-back"><div>• 睡前刷屏会偷走深度睡眠，影响记忆。</div><div>• 别拿日常比别人的 <strong>Highlight Reel（精修高光）</strong>。</div><div>• 护眼公式：<strong>20-20-20</strong>（每 20 分钟远眺 20 秒）。</div></div>
         </div>
       </div>
-
-      <div class="flip-card fc-3" onclick="flipCard(this)">
+      <div class="flip-card fc-3" onclick="this.classList.toggle('flipped'); playTone(580,0.06);">
         <div class="flip-inner">
-          <div class="flip-face flip-front">
-            <div>
-              <div class="fc-emoji">🛡️</div>
-              <div class="fc-title">安全、密码与隐私</div>
-              <div class="fc-en">Stay Smart, Stay Secure</div>
-            </div>
-            <div class="fc-hint"><span>哪些信息绝对不能发上网？</span><span>点击翻转 ↻</span></div>
-          </div>
-          <div class="flip-face flip-back">
-            <div>• <strong>三不发</strong>：IC 身份证、家庭住址、密码与 OTP 验证码。</div>
-            <div>• 用 <strong>12 位密码短语 + 开启 2FA</strong> 双重验证。</div>
-            <div>• 大马遇金融电诈立刻冻结银行卡并拨打 <strong>NSRC 997</strong>。</div>
-          </div>
+          <div class="flip-face flip-front"><div><div class="fc-emoji">🛡️</div><div class="fc-title">安全、密码与隐私</div><div class="fc-en">Stay Smart, Stay Secure</div></div><div class="fc-hint"><span>哪些信息绝对不能发上网？</span><span>点击翻转 ↻</span></div></div>
+          <div class="flip-face flip-back"><div>• <strong>三不发</strong>：IC 身份证、住址、密码与 OTP。</div><div>• 用 <strong>12 位密码短语 + 开启 2FA</strong>。</div><div>• 大马遇金融电诈立刻冻结并拨打 <strong>NSRC 997</strong>。</div></div>
         </div>
       </div>
-
-      <div class="flip-card fc-4" onclick="flipCard(this)">
+      <div class="flip-card fc-4" onclick="this.classList.toggle('flipped'); playTone(580,0.06);">
         <div class="flip-inner">
-          <div class="flip-face flip-front">
-            <div>
-              <div class="fc-emoji">🔍</div>
-              <div class="fc-title">信息明辨与防幻觉</div>
-              <div class="fc-en">Verify Before You Share</div>
-            </div>
-            <div class="fc-hint"><span>转发劲爆消息前必做 3 秒检查</span><span>点击翻转 ↻</span></div>
-          </div>
-          <div class="flip-face flip-back">
-            <div>• 警惕算法推给你的 <strong>Echo Chamber（信息茧房）</strong>。</div>
-            <div>• 记住 <strong>S-E-C 三秒验真</strong>：查源头（Source）· 察情绪（Emotion）· 交叉核实（Cross-Check）。</div>
-          </div>
+          <div class="flip-face flip-front"><div><div class="fc-emoji">🔍</div><div class="fc-title">信息明辨与防幻觉</div><div class="fc-en">Verify Before You Share</div></div><div class="fc-hint"><span>转发劲爆消息前必做 3 秒检查</span><span>点击翻转 ↻</span></div></div>
+          <div class="flip-face flip-back"><div>• 警惕算法推给你的 <strong>Echo Chamber（信息茧房）</strong>。</div><div>• 记住 <strong>S-E-C 三秒验真</strong>：查源头 · 察情绪 · 交叉查。</div></div>
         </div>
       </div>
-
-      <div class="flip-card fc-5" onclick="flipCard(this)">
+      <div class="flip-card fc-5" onclick="this.classList.toggle('flipped'); playTone(580,0.06);">
         <div class="flip-inner">
-          <div class="flip-face flip-front">
-            <div>
-              <div class="fc-emoji">🤝</div>
-              <div class="fc-title">网络礼仪与反霸凌</div>
-              <div class="fc-en">Respect &amp; Digital Footprint</div>
-            </div>
-            <div class="fc-hint"><span>开玩笑和伤害他人的界线在哪？</span><span>点击翻转 ↻</span></div>
-          </div>
-          <div class="flip-face flip-back">
-            <div>• 未经允许偷拍丑照、做表情包、群里排挤孤立＝<strong>数字霸凌</strong>！</div>
-            <div>• 遇到网暴 3 步：<strong>不回骂 → 截图留证 → 找师长/辅导老师</strong>。</div>
-            <div>• 珍惜你的数字足迹，未来升学与工作都看得到。</div>
-          </div>
+          <div class="flip-face flip-front"><div><div class="fc-emoji">🤝</div><div class="fc-title">网络礼仪与反霸凌</div><div class="fc-en">Respect &amp; Digital Footprint</div></div><div class="fc-hint"><span>开玩笑和伤害他人的界线在哪？</span><span>点击翻转 ↻</span></div></div>
+          <div class="flip-face flip-back"><div>• 偷拍丑照、群里排挤孤立＝<strong>数字霸凌</strong>！</div><div>• 遇到网暴 3 步：<strong>不回骂 → 留证 → 找师长</strong>。</div><div>• 珍惜数字足迹，未来升学与工作都看得到。</div></div>
         </div>
       </div>
-
-      <div class="flip-card fc-6" onclick="flipCard(this)">
+      <div class="flip-card fc-6" onclick="this.classList.toggle('flipped'); playTone(580,0.06);">
         <div class="flip-inner">
-          <div class="flip-face flip-front">
-            <div>
-              <div class="fc-emoji">🚦</div>
-              <div class="fc-title">版权引用与 AI 红绿灯</div>
-              <div class="fc-en">Human in the Driver’s Seat</div>
-            </div>
-            <div class="fc-hint"><span>Google 搜到的图能直接交作业吗？</span><span>点击翻转 ↻</span></div>
-          </div>
-          <div class="flip-face flip-back">
-            <div>• 用他人图片/资料要选合规免费图库并 <strong>诚实标明来源</strong>。</div>
-            <div>• 用 AI 牢记 <strong>红/黄/绿灯</strong>：先自己思考，再要提示，最后关屏用自己的话重写！</div>
-          </div>
+          <div class="flip-face flip-front"><div><div class="fc-emoji">🚦</div><div class="fc-title">版权引用与 AI 红绿灯</div><div class="fc-en">Human in the Driver’s Seat</div></div><div class="fc-hint"><span>Google 搜到的图能直接交吗？</span><span>点击翻转 ↻</span></div></div>
+          <div class="flip-face flip-back"><div>• 用他人图片/资料要选合规图库并 <strong>诚实标来源</strong>。</div><div>• 用 AI 牢记 <strong>红/黄/绿灯</strong>：先思考，再要提示，关屏用自己的话重写！</div></div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ==================== 3. FOUR INTERACTIVE MINI-GAMES ==================== -->
-  <section class="section-card" id="sec-games">
+  <!-- 3. FOUR MINI-GAMES -->
+  <section class="section-card">
     <div class="sec-head">
       <div class="sec-head-left">
         <div class="sec-icon">🎯</div>
         <div>
-          <div class="sec-kicker">Part 03 · 四大乐趣互动挑战（个人闯关 &amp; 全班投屏抢答皆宜）</div>
+          <div class="sec-kicker">Part 03 · 四大乐趣互动挑战</div>
           <h2 class="sec-title">2027 素养实战游戏大厅</h2>
         </div>
       </div>
@@ -950,24 +629,20 @@
       </button>
     </div>
 
-    <!-- Game 1: Phishing Detective -->
     <div class="game-panel active" id="panel-phish"></div>
-    <!-- Game 2: AI Traffic Light -->
     <div class="game-panel" id="panel-ai"></div>
-    <!-- Game 3: Fact or Fake -->
     <div class="game-panel" id="panel-fact"></div>
-    <!-- Game 4: Netiquette Reply -->
     <div class="game-panel" id="panel-reply"></div>
   </section>
 
-  <!-- ==================== 4. 25-PT CHECK & PASSPORT CERTIFICATE ==================== -->
-  <section class="section-card" id="sec-check">
+  <!-- 4. CHECKLIST + GOOGLE FORM SUBMISSION + PDF CERTIFICATE -->
+  <section class="section-card">
     <div class="sec-head">
       <div class="sec-head-left">
         <div class="sec-icon">🪪</div>
         <div>
-          <div class="sec-kicker">Part 04 · 课堂收尾自测 &amp; 成果保存</div>
-          <h2 class="sec-title">25 分数字自主力体检 &amp; 生成「数字公民通关护照」</h2>
+          <div class="sec-kicker">Part 04 · 课堂自测 · 学生资料提交 · 输出 PDF 证书</div>
+          <h2 class="sec-title">25 分数字自主力体检 &amp; 「2027 数字公民通关证书」</h2>
         </div>
       </div>
       <span class="time-badge">建议 10 分钟</span>
@@ -975,38 +650,64 @@
 
     <div id="check-list"></div>
 
-    <div class="passport-wrap" id="passport-card">
+    <!-- Google-Form-Style Student Info & Gmail Copy Card -->
+    <div class="gform-card">
+      <div class="gform-head">
+        <div>
+          <h3>📨 学生资料提交区（自动存档 &amp; 发送作答副本至 Gmail）</h3>
+          <p>请完整填写姓名、班级与个人 <strong>Gmail 邮箱</strong>。提交后成绩与作答明细会记录供老师留档，并寄送一份<strong>题目与成绩副本</strong>给你复习！</p>
+        </div>
+        <span style="font-size:12px; font-weight:700; color:#dc2626; background:#fef2f2; padding:4px 10px; border-radius:999px; border:1px solid #fecaca;">* 为必填项</span>
+      </div>
+
+      <div class="gform-grid">
+        <div class="f-group">
+          <label for="stu-name">学生姓名<span class="req">*</span></label>
+          <input type="text" id="stu-name" placeholder="例如：陈小明" oninput="refreshPassport()" />
+        </div>
+        <div class="f-group">
+          <label for="stu-class">班级<span class="req">*</span></label>
+          <input type="text" id="stu-class" placeholder="例如：初一忠 / 高一理" oninput="refreshPassport()" />
+        </div>
+        <div class="f-group">
+          <label for="stu-id">学号（选填）</label>
+          <input type="text" id="stu-id" placeholder="例如：2027001" oninput="refreshPassport()" />
+        </div>
+        <div class="f-group">
+          <label for="stu-gmail">Gmail 电子邮箱<span class="req">*</span></label>
+          <input type="email" id="stu-gmail" placeholder="例如：name@gmail.com" oninput="refreshPassport()" />
+          <div class="f-hint">用于接收你的 4 款游戏作答与成绩副本（Copy of Responses）</div>
+        </div>
+      </div>
+
+      <div class="gform-actions">
+        <button class="primary-btn green" id="submit-btn" onclick="submitToGoogleSheet()">📨 提交资料并寄送副本至 Gmail</button>
+        <button class="primary-btn amber" onclick="openCertificateModal()">🏆 预览并输出 PDF 证书</button>
+        <button class="mini-btn" style="padding:10px 14px; font-size:13px;" onclick="copySummary()">📋 复制我的作答记录</button>
+        <a class="primary-btn" id="ext-gform-btn" href="#" target="_blank" rel="noopener" style="display:none; background:linear-gradient(135deg,#7c3aed,#4f46e5);">📝 打开 Google Form</a>
+      </div>
+
+      <div class="submit-status" id="submit-status"></div>
+    </div>
+
+    <!-- Passport Live Summary Card -->
+    <div class="passport-wrap">
       <div class="passport-top">
         <div>
           <div style="font-size:12px; color:#5eead4; font-weight:800; letter-spacing:1.2px;">DIGITAL CITIZEN PASSPORT · 2027</div>
-          <h3 style="font-size:22px; font-weight:900;">亚罗士打新民独中 · 2027 数字公民通关护照</h3>
+          <h3 style="font-size:21px; font-weight:900;">亚罗士打新民独中 · 2027 数字公民通关护照</h3>
         </div>
-        <div id="pass-tier" style="background:#f59e0b; color:#0f172a; font-weight:900; padding:6px 14px; border-radius:999px; font-size:13px;">等待完成体检</div>
-      </div>
-
-      <div class="passport-inputs">
-        <input type="text" id="stu-name" placeholder="输入你的姓名（如：陈小明）" oninput="refreshPassport()" />
-        <input type="text" id="stu-class" placeholder="输入班级（如：初一忠）" oninput="refreshPassport()" />
-        <button class="primary-btn amber" onclick="downloadCertificate()">📥 下载通关证书图片 (PNG)</button>
+        <div id="pass-tier" style="background:#fbbf24; color:#0f172a; font-weight:900; padding:6px 14px; border-radius:999px; font-size:13px;">请完成全部 5 项体检</div>
       </div>
 
       <div class="passport-stats">
-        <div class="p-stat">
-          <div class="ps-val" id="ps-holder">未署名同学</div>
-          <div class="ps-lbl" id="ps-class">请输入班级</div>
-        </div>
-        <div class="p-stat">
-          <div class="ps-val" id="ps-game-score">0 / 220</div>
-          <div class="ps-lbl">四大游戏总积分</div>
-        </div>
-        <div class="p-stat">
-          <div class="ps-val" id="ps-check-score">-- / 25</div>
-          <div class="ps-lbl">数字自主力体检</div>
-        </div>
+        <div class="p-stat"><div class="ps-val" id="ps-holder">未署名同学</div><div class="ps-lbl" id="ps-class">请输入班级与 Gmail</div></div>
+        <div class="p-stat"><div class="ps-val" id="ps-game-score">0 / 220</div><div class="ps-lbl">四大游戏总积分</div></div>
+        <div class="p-stat"><div class="ps-val" id="ps-check-score">-- / 25</div><div class="ps-lbl">数字自主力体检</div></div>
       </div>
 
       <div class="passport-badges" id="ps-badges"></div>
-      <div style="font-size:12px; color:#cbd5e1;">
+      <div style="font-size:12.2px; color:#cbd5e1;">
         承诺宣言：我愿意做到 <strong>Own Your Tech</strong> —— 保护隐私、尊重他人、核实真相、善用 AI 思考，用科技创造真正有价值的作品！
       </div>
     </div>
@@ -1020,62 +721,179 @@
   <a href="https://felixyu9722.github.io/malaysia-school-ai-handbook-2027/poster.html" target="_blank" rel="noopener">校园 AI 红绿灯 A4 墙贴海报</a>
 </footer>
 
-<script>
-  // ==================== SOUND & CONFETTI ====================
-  let soundOn = true;
-  let audioCtx = null;
+<!-- ==================== LANDSCAPE A4 PDF CERTIFICATE MODAL ==================== -->
+<div class="cert-modal" id="cert-modal">
+  <div class="cert-toolbar">
+    <span>🖨️ 打印设置：<strong>A4 横向 (Landscape)</strong> · 边距选 <strong>「无」</strong> · 勾选 <strong>「背景图形」</strong></span>
+    <button class="primary-btn amber" onclick="window.print()">🖨️ 输出 / 另存为 PDF 证书</button>
+    <button class="mini-btn" style="padding:8px 14px; font-size:13px;" onclick="closeCertificateModal()">✕ 关闭预览</button>
+  </div>
 
+  <div class="cert-sheet" id="cert-sheet">
+    <!-- Ornate Vector Background Frame & Circuit Filigree -->
+    <svg class="cert-bg-svg" viewBox="0 0 1122 794" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#b8842a"/>
+          <stop offset="50%" stop-color="#f0cf7b"/>
+          <stop offset="100%" stop-color="#9a6b1b"/>
+        </linearGradient>
+        <linearGradient id="tealGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#0f3d3e"/>
+          <stop offset="50%" stop-color="#0d9488"/>
+          <stop offset="100%" stop-color="#0f3d3e"/>
+        </linearGradient>
+      </defs>
+
+      <!-- Outer Deep Teal Frame -->
+      <rect x="18" y="18" width="1086" height="758" rx="8" fill="none" stroke="url(#tealGrad)" stroke-width="6"/>
+      <!-- Inner Metallic Gold Double Frame -->
+      <rect x="34" y="34" width="1054" height="726" rx="4" fill="none" stroke="url(#goldGrad)" stroke-width="3"/>
+      <rect x="44" y="44" width="1034" height="706" rx="2" fill="none" stroke="#0d9488" stroke-width="1" stroke-dasharray="8 4" opacity="0.5"/>
+
+      <!-- Subtle Corner Circuit Ornaments -->
+      <g stroke="#c8963e" stroke-width="1.8" fill="none" opacity="0.55">
+        <!-- Top-Left -->
+        <path d="M44 130 L95 130 L125 100 L125 44"/>
+        <circle cx="95" cy="130" r="4" fill="#0d9488"/>
+        <circle cx="125" cy="100" r="4" fill="#c8963e"/>
+        <path d="M44 95 L72 95 L90 77 L90 44"/>
+        <!-- Top-Right -->
+        <path d="M1078 130 L1027 130 L997 100 L997 44"/>
+        <circle cx="1027" cy="130" r="4" fill="#0d9488"/>
+        <circle cx="997" cy="100" r="4" fill="#c8963e"/>
+        <path d="M1078 95 L1050 95 L1032 77 L1032 44"/>
+        <!-- Bottom-Left -->
+        <path d="M44 664 L95 664 L125 694 L125 750"/>
+        <circle cx="95" cy="664" r="4" fill="#0d9488"/>
+        <circle cx="125" cy="694" r="4" fill="#c8963e"/>
+        <!-- Bottom-Right -->
+        <path d="M1078 664 L1027 664 L997 694 L997 750"/>
+        <circle cx="1027" cy="664" r="4" fill="#0d9488"/>
+        <circle cx="997" cy="694" r="4" fill="#c8963e"/>
+      </g>
+
+      <!-- Subtle Corner Triangles -->
+      <polygon points="18,18 92,18 18,92" fill="#0f3d3e" opacity="0.92"/>
+      <polygon points="1104,18 1030,18 1104,92" fill="#0f3d3e" opacity="0.92"/>
+      <polygon points="18,776 92,776 18,702" fill="#0f3d3e" opacity="0.92"/>
+      <polygon points="1104,776 1030,776 1104,702" fill="#0f3d3e" opacity="0.92"/>
+
+      <!-- Delicate Bottom Facet Ribbon -->
+      <path d="M44 720 Q 320 695 561 720 T 1078 720 L1078 750 L44 750 Z" fill="#0d9488" opacity="0.08"/>
+    </svg>
+
+    <div class="cert-content">
+      <div>
+        <div class="cert-school-zh">亚罗士打新民独中</div>
+        <div class="cert-school-en">SIN MIN INDEPENDENT HIGH SCHOOL, ALOR SETAR · KEDAH, MALAYSIA</div>
+        <div class="cert-divider"></div>
+        <div class="cert-main-title">2027 数字公民素养通关证书</div>
+        <div class="cert-sub-en">CERTIFICATE OF DIGITAL LITERACY &amp; AI CITIZENSHIP</div>
+      </div>
+
+      <div>
+        <div class="cert-present">兹证明学生 / This is proudly presented to</div>
+        <div class="cert-recipient" id="cert-name">新民同学</div>
+        <div class="cert-meta-line" id="cert-meta">班级：初一忠 ｜ 邮箱：student@gmail.com</div>
+
+        <p class="cert-body-text">
+          已圆满完成本校《<strong>2027 数字素养必修课</strong>》互动学习与四大情境挑战，掌握专注力主权、网络安全防骗、信息核实（S-E-C）、校园 AI 红绿灯规范及网络礼仪核心素养，展现当代青少年的独立思考与负责任科技精神。
+        </p>
+
+        <div class="cert-scores-row" id="cert-scores"></div>
+      </div>
+
+      <div class="cert-bottom">
+        <div class="cert-sig">
+          <div class="cert-sig-line"></div>
+          <div class="cert-sig-name">电脑资讯科 / 电脑资讯社</div>
+          <div class="cert-sig-role">主办单位 · YU SIR 指导签发</div>
+        </div>
+
+        <!-- Embossed Gold-Teal Vector Seal -->
+        <svg class="cert-seal-svg" viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="sealGold" cx="35%" cy="30%" r="70%">
+              <stop offset="0%" stop-color="#f7df94"/>
+              <stop offset="55%" stop-color="#d4a243"/>
+              <stop offset="100%" stop-color="#966a19"/>
+            </radialGradient>
+          </defs>
+          <circle cx="70" cy="70" r="64" fill="url(#sealGold)" stroke="#0f3d3e" stroke-width="2.5"/>
+          <circle cx="70" cy="70" r="54" fill="#0f3d3e" stroke="#f7df94" stroke-width="2"/>
+          <circle cx="70" cy="70" r="46" fill="none" stroke="#f7df94" stroke-width="1" stroke-dasharray="3 3"/>
+          <!-- Compass Star -->
+          <polygon points="70,30 78,62 110,70 78,78 70,110 62,78 30,70 62,62" fill="#f7df94"/>
+          <circle cx="70" cy="70" r="10" fill="#0d9488" stroke="#ffffff" stroke-width="2"/>
+          <text x="70" y="106" text-anchor="middle" fill="#fde68a" font-size="9" font-weight="bold" letter-spacing="1">2027</text>
+        </svg>
+
+        <div class="cert-sig">
+          <div class="cert-sig-line"></div>
+          <div class="cert-sig-name" id="cert-date">2026-12-23</div>
+          <div class="cert-sig-role">签发日期 · Own Your Tech</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cert-serial" id="cert-serial">CERT-SMAS-2027-XXXX</div>
+  </div>
+</div>
+
+<script>
+  // ==================== TEACHER CONFIG (GOOGLE SHEET / FORM) ====================
+  const SUBMISSION_CONFIG = {
+    // 方案 A（推荐）：贴入 Code.gs 部署后的 Web App URL，即可自动存表 + 自动寄作答副本到学生 Gmail
+    APPS_SCRIPT_URL: "",
+    // 方案 B（可选）：若另有 Google Form 链接，贴在这里就会自动显示「打开 Google Form」按钮
+    GOOGLE_FORM_URL: ""
+  };
+
+  if (SUBMISSION_CONFIG.GOOGLE_FORM_URL) {
+    const extBtn = document.getElementById('ext-gform-btn');
+    extBtn.href = SUBMISSION_CONFIG.GOOGLE_FORM_URL;
+    extBtn.style.display = 'inline-flex';
+  }
+
+  // ==================== SOUND & CONFETTI ====================
+  let soundOn = true, audioCtx = null;
   function playTone(freq, dur = 0.12, type = 'sine') {
     if (!soundOn) return;
     try {
       if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.type = type;
-      osc.frequency.value = freq;
+      const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+      osc.type = type; osc.frequency.value = freq;
       gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
       gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
-      osc.start();
-      osc.stop(audioCtx.currentTime + dur);
+      osc.connect(gain); gain.connect(audioCtx.destination);
+      osc.start(); osc.stop(audioCtx.currentTime + dur);
     } catch (e) {}
   }
-
   function playSuccess() { playTone(523, 0.09); setTimeout(() => playTone(659, 0.09), 80); setTimeout(() => playTone(784, 0.18), 160); }
   function playWrong() { playTone(220, 0.16, 'triangle'); setTimeout(() => playTone(185, 0.2, 'triangle'), 110); }
-
   function toggleSound() {
     soundOn = !soundOn;
     const b = document.getElementById('snd-btn');
     b.textContent = soundOn ? '🔊 音效开' : '🔇 音效关';
     b.classList.toggle('active', soundOn);
   }
-
   function toggleProjector() {
     document.body.classList.toggle('projector-mode');
     document.getElementById('proj-btn').classList.toggle('active');
   }
 
-  // Mini Confetti Burst
-  const cCanvas = document.getElementById('confetti-canvas');
-  const cCtx = cCanvas.getContext('2d');
+  const cCanvas = document.getElementById('confetti-canvas'), cCtx = cCanvas.getContext('2d');
   let particles = [];
   function fireConfetti(count = 65) {
-    cCanvas.width = window.innerWidth;
-    cCanvas.height = window.innerHeight;
+    cCanvas.width = window.innerWidth; cCanvas.height = window.innerHeight;
     const colors = ['#0d9488','#2563eb','#f59e0b','#10b981','#ec4899','#8b5cf6'];
     for (let i = 0; i < count; i++) {
       particles.push({
-        x: Math.random() * cCanvas.width,
-        y: -10 - Math.random() * 40,
-        vx: (Math.random() - 0.5) * 6,
-        vy: 3 + Math.random() * 5,
-        size: 5 + Math.random() * 6,
-        color: colors[Math.floor(Math.random() * colors.length)],
-        rot: Math.random() * 360,
-        vrot: (Math.random() - 0.5) * 12,
-        life: 100 + Math.random() * 50
+        x: Math.random() * cCanvas.width, y: -10 - Math.random() * 40,
+        vx: (Math.random() - 0.5) * 6, vy: 3 + Math.random() * 5,
+        size: 5 + Math.random() * 6, color: colors[Math.floor(Math.random() * colors.length)],
+        rot: Math.random() * 360, vrot: (Math.random() - 0.5) * 12, life: 100 + Math.random() * 50
       });
     }
     if (particles.length <= count) requestAnimationFrame(stepConfetti);
@@ -1085,38 +903,25 @@
     particles = particles.filter(p => p.life > 0);
     particles.forEach(p => {
       p.x += p.vx; p.y += p.vy; p.rot += p.vrot; p.life -= 1;
-      cCtx.save();
-      cCtx.translate(p.x, p.y);
-      cCtx.rotate(p.rot * Math.PI / 180);
-      cCtx.fillStyle = p.color;
-      cCtx.fillRect(-p.size/2, -p.size/2, p.size, p.size * 0.65);
-      cCtx.restore();
+      cCtx.save(); cCtx.translate(p.x, p.y); cCtx.rotate(p.rot * Math.PI / 180);
+      cCtx.fillStyle = p.color; cCtx.fillRect(-p.size/2, -p.size/2, p.size, p.size * 0.65); cCtx.restore();
     });
     if (particles.length > 0) requestAnimationFrame(stepConfetti);
   }
 
-  // ==================== CLASSROOM TIMER ====================
+  // ==================== TIMER ====================
   let timerSec = 600, timerRunning = false, timerInt = null;
-  const presets = [300, 600, 900, 1200];
-  let presetIdx = 1;
+  const presets = [300, 600, 900, 1200]; let presetIdx = 1;
   function cycleTimer() {
     if (!timerRunning) {
       timerRunning = true;
       timerInt = setInterval(() => {
-        if (timerSec > 0) {
-          timerSec--;
-          renderTimer();
-        } else {
-          clearInterval(timerInt);
-          timerRunning = false;
-          playSuccess();
-        }
+        if (timerSec > 0) { timerSec--; renderTimer(); }
+        else { clearInterval(timerInt); timerRunning = false; playSuccess(); }
       }, 1000);
     } else {
-      clearInterval(timerInt);
-      timerRunning = false;
-      presetIdx = (presetIdx + 1) % presets.length;
-      timerSec = presets[presetIdx];
+      clearInterval(timerInt); timerRunning = false;
+      presetIdx = (presetIdx + 1) % presets.length; timerSec = presets[presetIdx];
     }
     renderTimer();
   }
@@ -1127,30 +932,27 @@
     document.getElementById('timer-btn').classList.toggle('urgent', timerSec <= 30 && timerSec > 0);
   }
 
-  // ==================== GLOBAL PROGRESS ====================
+  // ==================== GLOBAL STATE & ANSWER LOG ====================
   const state = {
     stamps: { time: false, phish: false, ai: false, fact: false, reply: false },
     scores: { phish: 0, ai: 0, fact: 0, reply: 0 },
-    check: [0, 0, 0, 0, 0]
+    check: [0, 0, 0, 0, 0],
+    log: { phish: [], ai: [], fact: [], reply: [] }
   };
 
   function earnStamp(key) {
     if (!state.stamps[key]) {
       state.stamps[key] = true;
       document.getElementById('st-' + key).classList.add('earned');
-      fireConfetti(70);
-      playSuccess();
+      fireConfetti(70); playSuccess();
     }
     refreshPassport();
   }
-
   function updateTotalScore() {
     const total = state.scores.phish + state.scores.ai + state.scores.fact + state.scores.reply;
     document.getElementById('total-score').textContent = total;
     document.getElementById('ps-game-score').textContent = `${total} / 220`;
   }
-
-  // ==================== PART 1: SIMULATOR ====================
   function updateSim() {
     const h = parseFloat(document.getElementById('sim-slider').value);
     const yearHrs = Math.round(h * 365);
@@ -1160,126 +962,51 @@
     document.getElementById('sim-books').textContent = Math.round(yearHrs / 40) + ' 本';
     document.getElementById('sim-proj').textContent = Math.round(yearHrs / 60) + ' 个';
   }
-  function claimTimeStamp() { earnStamp('time'); }
 
-  // ==================== PART 2: FLIP CARDS ====================
-  function flipCard(el) {
-    el.classList.toggle('flipped');
-    playTone(580, 0.06);
-  }
-
-  // ==================== PART 3: GAME DATA ====================
+  // ==================== GAME DATA ====================
   const phishData = [
-    {
-      from: 'SMS · +60 11-8890-XXXX',
-      body: '【TNG eWallet】恭喜获得 RM200 政府青年援助金！请在 2 小时内点击领取，否则名额作废：<span class="mock-link">http://tng-claim-my2027.xyz/verify</span>',
-      ans: 'scam',
-      exp: '🚨 典型钓鱼！三大破绽：① 制造“2 小时作废”恐慌；② 假域名 <code>.xyz</code> 非官方；③ 陌生私人手机号群发。'
-    },
-    {
-      from: 'WhatsApp · 陌生号码',
-      body: '【Pos Laju 通知】您的包裹 #MY88219 因地址不完整派送失败，请点击支付 RM1.50 重新安排：<span class="mock-link">https://poslaju-track-update.top</span>',
-      ans: 'scam',
-      exp: '🚨 假包裹诈骗！马来西亚官方域名是 <code>pos.com.my</code>，快递公司不会用 <code>.top</code> 链接叫你小额刷卡补费。'
-    },
-    {
-      from: 'Email · security@maybank2u-alert.com',
-      body: '紧急通知：您的银行账户存在异常登录，请立即输入账号密码与 6 位 OTP 验证码解除冻结。',
-      ans: 'scam',
-      exp: '🚨 银行绝对不会通过邮件索要你的密码或 OTP！发件域名 <code>maybank2u-alert.com</code> 是高仿假邮箱。'
-    },
-    {
-      from: 'Google Classroom · 班主任老师（校内域名）',
-      body: '各位同学，本周五电脑课请携带课本与密封水瓶（放桌下地面），并提前复习 Notion 里的《2027 数字素养》第 1 页。',
-      ans: 'safe',
-      exp: '✅ 这是正常的校内通知！来源明确、无陌生短链接、不索要密码/金钱，完全安全。'
-    },
-    {
-      from: 'IG 私信 · 陌生同校账号',
-      body: '哈喽！帮我冲人气投个票好吗？点这里登入你的 IG 账号投我一票，顺便送你 500 免费游戏钻石 🎁',
-      ans: 'scam',
-      exp: '🚨 “假投票 + 免费皮肤/钻石”是中学生 IG 与游戏账号被盗的头号陷阱！一旦输入密码账号立刻被抢。'
-    },
-    {
-      from: 'WhatsApp 语音 · 疑似“表哥”声音',
-      body: '语音听起来超像表哥：“我手机摔坏在急诊室，快点先转 RM300 给我这个陌生账号，等一下还你！”',
-      ans: 'scam',
-      exp: '🚨 警惕 <strong>AI 克隆声音诈骗（Deepfake Scam）</strong>！遇到突然借钱，必须立刻挂断，亲自拨打对方常用电话或用「家庭防骗暗号」核实！'
-    }
+    { from: 'SMS · +60 11-8890-XXXX', body: '【TNG eWallet】恭喜获得 RM200 政府青年援助金！请在 2 小时内点击领取，否则名额作废：<span class="mock-link">http://tng-claim-my2027.xyz/verify</span>', ans: 'scam', exp: '🚨 典型钓鱼！制造“2 小时作废”恐慌 + 假域名 <code>.xyz</code> + 陌生手机号群发。' },
+    { from: 'WhatsApp · 陌生号码', body: '【Pos Laju 通知】您的包裹 #MY88219 因地址不完整派送失败，请点击支付 RM1.50 重新安排：<span class="mock-link">https://poslaju-track-update.top</span>', ans: 'scam', exp: '🚨 假包裹诈骗！官方域名是 <code>pos.com.my</code>，不会用 <code>.top</code> 链接叫你刷卡补费。' },
+    { from: 'Email · security@maybank2u-alert.com', body: '紧急通知：您的银行账户存在异常登录，请立即输入账号密码与 6 位 OTP 验证码解除冻结。', ans: 'scam', exp: '🚨 银行绝对不会通过邮件索要密码或 OTP！发件域名是高仿假邮箱。' },
+    { from: 'Google Classroom · 班主任老师（校内域名）', body: '各位同学，本周五电脑课请携带课本与密封水瓶（放桌下地面），并提前复习 Notion 里的《2027 数字素养》第 1 页。', ans: 'safe', exp: '✅ 正常校内通知！来源明确、无陌生短链、不索要密码/金钱，完全安全。' },
+    { from: 'IG 私信 · 陌生同校账号', body: '哈喽！帮我冲人气投个票好吗？点这里登入你的 IG 账号投我一票，顺便送你 500 免费游戏钻石 🎁', ans: 'scam', exp: '🚨 “假投票 + 免费钻石”是中学生 IG 与游戏账号被盗的头号陷阱！' },
+    { from: 'WhatsApp 语音 · 疑似“表哥”声音', body: '语音听起来超像表哥：“我手机摔坏在急诊室，快点先转 RM300 给我这个陌生账号，等一下还你！”', ans: 'scam', exp: '🚨 警惕 <strong>AI 克隆声音诈骗</strong>！遇到急借钱必须挂断，亲自回拨常用电话或核对「家庭防骗暗号」！' }
   ];
-
   const aiData = [
-    { q: '随堂 15 分钟数学小测时，偷偷拿手机拍题让 Gemini 算答案。', ans: 'red', exp: '🔴 <strong>红灯禁止</strong>：测验与考试全程必须凭大脑独立完成，违者属作弊。' },
-    { q: '华文作文卡住了，自己先写完初稿，再请 AI 找出 3 处病句并解释原因（自己修改后附声明）。', ans: 'yellow', exp: '🟡 <strong>黄灯有限辅助</strong>：人主写 + AI 语法体检 + 诚实声明，非常健康的用法！' },
-    { q: '把整道 BM Karangan 题目丢给 AI，直接复制它生成的文章交上去。', ans: 'red', exp: '🔴 <strong>严禁代写</strong>：直接照抄 AI 成品既违反学术诚信，闭卷大考时也 0% 提分！' },
-    { q: '跨科专题（PBL）中，小组用 Gemini 激发网页设计灵感、排查代码错误，并保留草稿与《AI 使用声明》。', ans: 'green', exp: '🟢 <strong>绿灯鼓励协作</strong>：绿灯项目允许深度人机协作，关键是透明申报与能通过口头微答辩。' },
-    { q: '算数学题卡在第 3 步，拍自己的草稿问 AI：“别给最终答案，提示我下一步用什么公式。”', ans: 'yellow', exp: '🟡 <strong>聪明私教用法</strong>：带思路求提示而非直接讨答案，真正锻炼脑力！' },
-    { q: '未经同意，把同学打瞌睡的照片丢进 AI 做成丑化换脸恶搞图发进班群。', ans: 'red', exp: '🔴 <strong>零容忍红线！</strong>严重触犯校规及马来西亚 MCMC 法规，属于数字霸凌。' },
-    { q: '把全班同学的真实姓名、身份证（IC）和成绩 Excel 表格贴给公开免费 AI 帮忙分析。', ans: 'red', exp: '🔴 <strong>严重隐私泄密！</strong>违反 PDPA 与 KPM 伦理准则，分析前必须先匿名去识别化。' },
-    { q: '社团制作 2027 宣传海报时，用 Gemini 生成无字背景图，再用 Canva 自行排版并注明“背景由 AI 辅助生成”。', ans: 'green', exp: '🟢 <strong>规范共创</strong>：善用工具发挥创意并诚实标注来源，就是真正的 Creator Mode！' }
+    { q: '随堂 15 分钟数学小测时，偷偷拿手机拍题让 Gemini 算答案。', ans: 'red', exp: '🔴 <strong>红灯禁止</strong>：测验与考试全程必须独立完成，违者属作弊。' },
+    { q: '华文作文卡住了，自己先写完初稿，再请 AI 找出 3 处病句并解释原因（自己修改后附声明）。', ans: 'yellow', exp: '🟡 <strong>黄灯有限辅助</strong>：人主写 + AI 语法体检 + 诚实声明。' },
+    { q: '把整道 BM Karangan 题目丢给 AI，直接复制它生成的文章交上去。', ans: 'red', exp: '🔴 <strong>严禁代写</strong>：直接照抄违反诚信，闭卷大考也 0% 提分！' },
+    { q: '跨科专题（PBL）中，小组用 Gemini 激发网页设计灵感、排查代码错误，并保留草稿与《AI 使用声明》。', ans: 'green', exp: '🟢 <strong>绿灯鼓励协作</strong>：绿灯项目允许深度协作，须透明申报与接受口头微答辩。' },
+    { q: '算数学题卡在第 3 步，拍自己的草稿问 AI：“别给最终答案，提示我下一步用什么公式。”', ans: 'yellow', exp: '🟡 <strong>聪明私教用法</strong>：带思路求提示而非直接讨答案！' },
+    { q: '未经同意，把同学打瞌睡的照片丢进 AI 做成丑化换脸恶搞图发进班群。', ans: 'red', exp: '🔴 <strong>零容忍红线！</strong>严重触犯校规及马来西亚 MCMC 法规，属数字霸凌。' },
+    { q: '把全班同学的真实姓名、身份证（IC）和成绩 Excel 表格贴给公开免费 AI 帮忙分析。', ans: 'red', exp: '🔴 <strong>严重隐私泄密！</strong>违反 PDPA 与 KPM 伦理准则，分析前必须先匿名化。' },
+    { q: '社团制作 2027 宣传海报时，用 Gemini 生成无字背景图，再用 Canva 自行排版并注明“背景由 AI 辅助生成”。', ans: 'green', exp: '🟢 <strong>规范共创</strong>：善用工具并诚实标注来源，就是真正的 Creator Mode！' }
   ];
-
   const factData = [
-    {
-      from: '家族 WhatsApp 群 · 转发多次',
-      body: '“震惊！！科学家最新证实：考前连喝 3 罐某能量饮料记忆力暴涨 300%，快转给家里每个学生！！”',
-      ans: 'fake',
-      exp: '🚨 <strong>S-E-C 全中雷</strong>：无官方来源（S）、大量感叹号煽动焦虑（E）、夸张数字“300%”毫无科学依据（C）。先别转！'
-    },
-    {
-      from: 'AI 聊天回答（无来源链接）',
-      body: '“根据 2025 年《亚罗士打青少年科技白皮书》，当地 94.7% 的中学生每天使用 AI 写作文。”（查 Google 找不到这份报告）',
-      ans: 'fake',
-      exp: '🚨 这是典型的 <strong>AI 幻觉（Hallucination）</strong>！AI 会一本正经编造根本不存在的报告和精确小数，查无出处立刻弃用！'
-    },
-    {
-      from: '马来西亚国家诈骗应对中心（官网公告）',
-      body: '“若不幸遭遇线上金融诈骗，请第一时间联系银行并拨打国家诈骗应对中心热线 <strong>NSRC 997</strong>（每日 8am–8pm）寻求拦截协助。”',
-      ans: 'real',
-      exp: '✅ 真实有用的官方防骗资讯！<code>997</code> 是马来西亚官方 NSRC 热线，核实后值得分享给家人。'
-    },
-    {
-      from: '陌生小红书/短视频截图',
-      body: '“紧急通知！明天起全马来西亚独中取消电脑课，所有学生改为家里上网课，快点转进班群！”',
-      ans: 'fake',
-      exp: '🚨 假新闻制造恐慌！重大校园安排永远以<strong>学校官方通告 / 班主任 / 董总及 KPM 官网</strong>为准，绝不轻信来历不明截图。'
-    },
-    {
-      from: 'KPM 官方通令摘要（SPI KPM Bil. 2 Tahun 2026）',
-      body: '“马来西亚教育部发布《人工智能素养指南》，从 AI 治理、教学与学习、终身学习及 AI 伦理四大领域引导校园合理使用 AI。”',
-      ans: 'real',
-      exp: '✅ 这是真实且可查证的官方政策摘要，有明确通令编号与官方 PDF 可核实！'
-    }
+    { from: '家族 WhatsApp 群 · 转发多次', body: '“震惊！！科学家最新证实：考前连喝 3 罐某能量饮料记忆力暴涨 300%，快转给家里每个学生！！”', ans: 'fake', exp: '🚨 <strong>S-E-C 全中雷</strong>：无官方来源 + 煽动焦虑 + 夸张数字“300%”。' },
+    { from: 'AI 聊天回答（无来源链接）', body: '“根据 2025 年《亚罗士打青少年科技白皮书》，当地 94.7% 的中学生每天使用 AI 写作文。”（查 Google 找不到这份报告）', ans: 'fake', exp: '🚨 典型 <strong>AI 幻觉（Hallucination）</strong>！查无出处的精确数据立刻弃用！' },
+    { from: '马来西亚国家诈骗应对中心（官网公告）', body: '“若遭遇线上金融诈骗，请立即联系银行并拨打国家诈骗应对中心热线 <strong>NSRC 997</strong>（每日 8am–8pm）协助拦截。”', ans: 'real', exp: '✅ 真实有用的官方防骗资讯！<code>997</code> 是马来西亚官方热线。' },
+    { from: '陌生短视频截图', body: '“紧急通知！明天起全马来西亚独中取消电脑课，所有学生改为家里上网课，快转进班群！”', ans: 'fake', exp: '🚨 假新闻制造恐慌！重大校园安排永远以<strong>学校官方通告</strong>为准。' },
+    { from: 'KPM 官方通令摘要（SPI KPM Bil. 2 Tahun 2026）', body: '“马来西亚教育部发布《人工智能素养指南》，从 AI 治理、教学与学习、终身学习及 AI 伦理四大领域引导校园合理使用 AI。”', ans: 'real', exp: '✅ 真实且可查证的官方政策摘要，有明确通令编号！' }
   ];
-
   const replyData = [
-    {
-      title: '场景 1：班级群有人偷拍同学睡觉丑照并起哄做表情包',
-      opts: [
-        { t: '跟着哈哈大笑并转发给隔壁班朋友', ok: false, exp: '扩散他人丑照就是参与数字霸凌，也会留下极糟的数字足迹！' },
-        { t: '冷静提醒“别发别人没同意的照片啦，删掉比较尊重”，若持续发生截图告知班主任', ok: true, exp: '🌟 满分高情商！既守住了友善界线，又懂得保护同学与留证。' },
-        { t: '也偷拍发图的人一张丑照报复回去', ok: false, exp: '以暴制暴会让事情失控升级，双方都会违反校规。' }
-      ]
-    },
-    {
-      title: '场景 2：长辈在家族大群转了一个“免费送 TNG RM100 红包”的假链接',
-      opts: [
-        { t: '直接在大群留言“假的啦，你们怎么一直被骗”', ok: false, exp: '当众拆台容易让长辈觉得没面子、产生抵触情绪。' },
-        { t: '当没看见划过去', ok: false, exp: '沉默可能会让其他亲戚不小心点进去受害！' },
-        { t: '私信长辈并温和附上官方辟谣说明：“伯伯，我帮您查了是假链接，千万别点哦，保护手机安全～”', ok: true, exp: '🌟 完美做法！私信 + 证据 + 关心，既顾面子又真能防骗！' }
-      ]
-    },
-    {
-      title: '场景 3：朋友私聊问你：“今晚别做科学报告了，直接拿我让 AI 生成的改几个字交吧！”',
-      opts: [
-        { t: '“谢谢兄弟！省了我两小时，直接改改名字交！”', ok: false, exp: '这是典型的代写与抄袭，不仅违背诚信，考场也帮不了你。' },
-        { t: '“不了啦，我先自己想一遍，卡住再请 AI 给提示，这样明天老师抽问我也答得出来！”', ok: true, exp: '🌟 真正的 Creator Mode！坦诚守原则，还能正向带动朋友。' },
-        { t: '以后再也不理这位朋友了', ok: false, exp: '不用绝交，只需温和但坚定地拒绝不当做法即可。' }
-      ]
-    }
+    { title: '场景 1：班级群有人偷拍同学睡觉丑照并起哄做表情包', opts: [
+      { t: '跟着哈哈大笑并转发给隔壁班朋友', ok: false, exp: '扩散他人丑照就是参与数字霸凌，也会留下极糟的数字足迹！' },
+      { t: '冷静提醒“别发别人没同意的照片啦，删掉比较尊重”，若持续发生截图告知班主任', ok: true, exp: '🌟 满分高情商！既守住了友善界线，又懂得保护同学与留证。' },
+      { t: '也偷拍发图的人一张丑照报复回去', ok: false, exp: '以暴制暴会让事情失控升级，双方都会违反校规。' }
+    ]},
+    { title: '场景 2：长辈在家族大群转了一个“免费送 TNG RM100 红包”的假链接', opts: [
+      { t: '直接在大群留言“假的啦，你们怎么一直被骗”', ok: false, exp: '当众拆台容易让长辈觉得没面子、产生抵触情绪。' },
+      { t: '当没看见划过去', ok: false, exp: '沉默可能会让其他亲戚不小心点进去受害！' },
+      { t: '私信长辈并温和附上官方辟谣说明：“伯伯，我帮您查了是假链接，千万别点哦，保护手机安全～”', ok: true, exp: '🌟 完美做法！私信 + 证据 + 关心，既顾面子又真能防骗！' }
+    ]},
+    { title: '场景 3：朋友私聊问你：“今晚别做科学报告了，直接拿我让 AI 生成的改几个字交吧！”', opts: [
+      { t: '“谢谢兄弟！省了我两小时，直接改改名字交！”', ok: false, exp: '这是典型的代写与抄袭，不仅违背诚信，考场也帮不了你。' },
+      { t: '“不了啦，我先自己想一遍，卡住再请 AI 给提示，这样明天老师抽问我也答得出来！”', ok: true, exp: '🌟 真正的 Creator Mode！坦诚守原则，还能正向带动朋友。' },
+      { t: '以后再也不理这位朋友了', ok: false, exp: '不用绝交，只需温和但坚定地拒绝不当做法即可。' }
+    ]}
   ];
 
-  // ==================== GENERIC GAME RENDERERS ====================
   function switchGame(id) {
     document.querySelectorAll('.gtab').forEach(b => b.classList.remove('active'));
     document.querySelectorAll('.game-panel').forEach(p => p.classList.remove('active'));
@@ -1294,39 +1021,21 @@
     const box = document.getElementById('panel-phish');
     if (pIdx >= phishData.length) {
       earnStamp('phish');
-      box.innerHTML = `<div class="game-done"><h3>🎉 恭喜通关《大马防骗找茬王》！</h3><p>本关得分：<strong>${state.scores.phish} / 60</strong>，已点亮「🎣 防骗侦探」徽章！</p><button class="primary-btn" onclick="resetGame('phish')">↻ 再玩一次</button></div>`;
+      box.innerHTML = `<div class="game-done"><h3>🎉 通关《大马防骗找茬王》！</h3><p>本关得分：<strong>${state.scores.phish} / 60</strong></p><button class="primary-btn" onclick="resetGame('phish')">↻ 再玩一次</button></div>`;
       return;
     }
     const item = phishData[pIdx];
-    box.innerHTML = `
-      <div class="game-status-bar">
-        <span>第 ${pIdx + 1} / ${phishData.length} 题</span>
-        <div class="prog-track"><div class="prog-fill" style="width:${(pIdx / phishData.length) * 100}%"></div></div>
-        <span>得分：${state.scores.phish}</span>
-      </div>
-      <div class="game-prompt-box">
-        <div style="font-weight:800; color:var(--navy);">你收到下面这条消息，判断它是「安全」还是「诈骗陷阱」：</div>
-        <div class="mock-msg">
-          <div class="mock-meta">来源：${item.from}</div>
-          <div>${item.body}</div>
-        </div>
-      </div>
-      <div class="judge-row">
-        <button class="judge-btn jb-safe" onclick="ansPhish('safe')">✅ 安全，可以正常看</button>
-        <button class="judge-btn jb-scam" onclick="ansPhish('scam')">🚨 诈骗陷阱，绝不点击！</button>
-      </div>
-      <div class="feedback-box" id="fb-phish"></div>
-    `;
+    box.innerHTML = `<div class="game-status-bar"><span>第 ${pIdx + 1} / ${phishData.length} 题</span><div class="prog-track"><div class="prog-fill" style="width:${(pIdx / phishData.length) * 100}%"></div></div><span>得分：${state.scores.phish}</span></div><div class="game-prompt-box"><div style="font-weight:800; color:var(--navy);">判断下面这条消息是「安全」还是「诈骗陷阱」：</div><div class="mock-msg"><div class="mock-meta">来源：${item.from}</div><div>${item.body}</div></div></div><div class="judge-row"><button class="judge-btn jb-safe" onclick="ansPhish('safe')">✅ 安全，可以正常看</button><button class="judge-btn jb-scam" onclick="ansPhish('scam')">🚨 诈骗陷阱，绝不点击！</button></div><div class="feedback-box" id="fb-phish"></div>`;
   }
   function ansPhish(choice) {
-    const item = phishData[pIdx];
-    const ok = choice === item.ans;
+    const item = phishData[pIdx], ok = choice === item.ans;
+    state.log.phish.push(`Q${pIdx+1}: ${ok ? '✅' : '❌'} (选:${choice}/正:${item.ans})`);
     if (ok) { state.scores.phish += 10; playSuccess(); } else playWrong();
     updateTotalScore();
     document.querySelectorAll('#panel-phish .judge-btn').forEach(b => b.disabled = true);
     const fb = document.getElementById('fb-phish');
     fb.className = 'feedback-box show ' + (ok ? 'ok' : 'bad');
-    fb.innerHTML = `<strong>${ok ? '🎉 答对了！+10 分' : '😅 判断失误'}</strong><div style="margin:6px 0 10px;">${item.exp}</div><button class="primary-btn" onclick="pIdx++; renderPhish();">${pIdx + 1 < phishData.length ? '下一题 →' : '查看通关结果 →'}</button>`;
+    fb.innerHTML = `<strong>${ok ? '🎉 答对了！+10 分' : '😅 判断失误'}</strong><div style="margin:6px 0 10px;">${item.exp}</div><button class="primary-btn" onclick="pIdx++; renderPhish();">${pIdx + 1 < phishData.length ? '下一题 →' : '查看结果 →'}</button>`;
     document.getElementById('gstat-phish').textContent = `${pIdx + 1}/${phishData.length}`;
   }
 
@@ -1334,37 +1043,21 @@
     const box = document.getElementById('panel-ai');
     if (aIdx >= aiData.length) {
       earnStamp('ai');
-      box.innerHTML = `<div class="game-done"><h3>🎉 恭喜通关《校园 AI 红绿灯快判》！</h3><p>本关得分：<strong>${state.scores.ai} / 80</strong>，已点亮「🚦 AI 红绿灯」徽章！</p><button class="primary-btn" onclick="resetGame('ai')">↻ 再玩一次</button></div>`;
+      box.innerHTML = `<div class="game-done"><h3>🎉 通关《校园 AI 红绿灯快判》！</h3><p>本关得分：<strong>${state.scores.ai} / 80</strong></p><button class="primary-btn" onclick="resetGame('ai')">↻ 再玩一次</button></div>`;
       return;
     }
     const item = aiData[aIdx];
-    box.innerHTML = `
-      <div class="game-status-bar">
-        <span>第 ${aIdx + 1} / ${aiData.length} 题</span>
-        <div class="prog-track"><div class="prog-fill" style="width:${(aIdx / aiData.length) * 100}%"></div></div>
-        <span>得分：${state.scores.ai}</span>
-      </div>
-      <div class="game-prompt-box">
-        <div style="font-size:12.5px; color:var(--subtle); font-weight:700; margin-bottom:6px;">根据校园 AI 规范（SPI KPM Bil. 2 Tahun 2026），下列行为属于哪一盏灯？</div>
-        <div style="font-size:18px; font-weight:800; color:var(--navy);">${item.q}</div>
-      </div>
-      <div class="judge-row three">
-        <button class="judge-btn jb-scam" onclick="ansAI('red')">🔴 红灯（禁止）</button>
-        <button class="judge-btn jb-amber" onclick="ansAI('yellow')">🟡 黄灯（有限辅助）</button>
-        <button class="judge-btn jb-safe" onclick="ansAI('green')">🟢 绿灯（鼓励协作）</button>
-      </div>
-      <div class="feedback-box" id="fb-ai"></div>
-    `;
+    box.innerHTML = `<div class="game-status-bar"><span>第 ${aIdx + 1} / ${aiData.length} 题</span><div class="prog-track"><div class="prog-fill" style="width:${(aIdx / aiData.length) * 100}%"></div></div><span>得分：${state.scores.ai}</span></div><div class="game-prompt-box"><div style="font-size:12.5px; color:var(--subtle); font-weight:700; margin-bottom:6px;">根据校园 AI 规范（SPI KPM Bil. 2 Tahun 2026），下列行为属于哪一盏灯？</div><div style="font-size:18px; font-weight:800; color:var(--navy);">${item.q}</div></div><div class="judge-row three"><button class="judge-btn jb-scam" onclick="ansAI('red')">🔴 红灯（禁止）</button><button class="judge-btn jb-amber" onclick="ansAI('yellow')">🟡 黄灯（有限辅助）</button><button class="judge-btn jb-safe" onclick="ansAI('green')">🟢 绿灯（鼓励协作）</button></div><div class="feedback-box" id="fb-ai"></div>`;
   }
   function ansAI(choice) {
-    const item = aiData[aIdx];
-    const ok = choice === item.ans;
+    const item = aiData[aIdx], ok = choice === item.ans;
+    state.log.ai.push(`Q${aIdx+1}: ${ok ? '✅' : '❌'} (选:${choice}/正:${item.ans})`);
     if (ok) { state.scores.ai += 10; playSuccess(); } else playWrong();
     updateTotalScore();
     document.querySelectorAll('#panel-ai .judge-btn').forEach(b => b.disabled = true);
     const fb = document.getElementById('fb-ai');
     fb.className = 'feedback-box show ' + (ok ? 'ok' : 'bad');
-    fb.innerHTML = `<strong>${ok ? '🎉 判断精准！+10 分' : '😅 再记住这个原则'}</strong><div style="margin:6px 0 10px;">${item.exp}</div><button class="primary-btn" onclick="aIdx++; renderAI();">${aIdx + 1 < aiData.length ? '下一题 →' : '查看通关结果 →'}</button>`;
+    fb.innerHTML = `<strong>${ok ? '🎉 判断精准！+10 分' : '😅 再记住这个原则'}</strong><div style="margin:6px 0 10px;">${item.exp}</div><button class="primary-btn" onclick="aIdx++; renderAI();">${aIdx + 1 < aiData.length ? '下一题 →' : '查看结果 →'}</button>`;
     document.getElementById('gstat-ai').textContent = `${aIdx + 1}/${aiData.length}`;
   }
 
@@ -1372,67 +1065,36 @@
     const box = document.getElementById('panel-fact');
     if (fIdx >= factData.length) {
       earnStamp('fact');
-      box.innerHTML = `<div class="game-done"><h3>🎉 恭喜通关《谣言粉碎机》！</h3><p>本关得分：<strong>${state.scores.fact} / 50</strong>，已点亮「🔍 谣言粉碎」徽章！</p><button class="primary-btn" onclick="resetGame('fact')">↻ 再玩一次</button></div>`;
+      box.innerHTML = `<div class="game-done"><h3>🎉 通关《谣言粉碎机》！</h3><p>本关得分：<strong>${state.scores.fact} / 50</strong></p><button class="primary-btn" onclick="resetGame('fact')">↻ 再玩一次</button></div>`;
       return;
     }
     const item = factData[fIdx];
-    box.innerHTML = `
-      <div class="game-status-bar">
-        <span>第 ${fIdx + 1} / ${factData.length} 题</span>
-        <div class="prog-track"><div class="prog-fill" style="width:${(fIdx / factData.length) * 100}%"></div></div>
-        <span>得分：${state.scores.fact}</span>
-      </div>
-      <div class="game-prompt-box">
-        <div style="font-weight:800; color:var(--navy);">用 S-E-C（查源头 · 察情绪 · 交叉查）判断这条消息：</div>
-        <div class="mock-msg" style="border-left-color:#d97706;">
-          <div class="mock-meta">出处：${item.from}</div>
-          <div>${item.body}</div>
-        </div>
-      </div>
-      <div class="judge-row">
-        <button class="judge-btn jb-safe" onclick="ansFact('real')">✅ 可信官方资讯，放心了解/转发</button>
-        <button class="judge-btn jb-scam" onclick="ansFact('fake')">🚨 可疑谣言 / AI 幻觉，先别转！</button>
-      </div>
-      <div class="feedback-box" id="fb-fact"></div>
-    `;
+    box.innerHTML = `<div class="game-status-bar"><span>第 ${fIdx + 1} / ${factData.length} 题</span><div class="prog-track"><div class="prog-fill" style="width:${(fIdx / factData.length) * 100}%"></div></div><span>得分：${state.scores.fact}</span></div><div class="game-prompt-box"><div style="font-weight:800; color:var(--navy);">用 S-E-C 判断这条消息：</div><div class="mock-msg" style="border-left-color:#d97706;"><div class="mock-meta">出处：${item.from}</div><div>${item.body}</div></div></div><div class="judge-row"><button class="judge-btn jb-safe" onclick="ansFact('real')">✅ 可信官方资讯，放心了解</button><button class="judge-btn jb-scam" onclick="ansFact('fake')">🚨 可疑谣言 / AI 幻觉，先别转！</button></div><div class="feedback-box" id="fb-fact"></div>`;
   }
   function ansFact(choice) {
-    const item = factData[fIdx];
-    const ok = choice === item.ans;
+    const item = factData[fIdx], ok = choice === item.ans;
+    state.log.fact.push(`Q${fIdx+1}: ${ok ? '✅' : '❌'} (选:${choice}/正:${item.ans})`);
     if (ok) { state.scores.fact += 10; playSuccess(); } else playWrong();
     updateTotalScore();
     document.querySelectorAll('#panel-fact .judge-btn').forEach(b => b.disabled = true);
     const fb = document.getElementById('fb-fact');
     fb.className = 'feedback-box show ' + (ok ? 'ok' : 'bad');
-    fb.innerHTML = `<strong>${ok ? '🎉 火眼金睛！+10 分' : '😅 小心被带节奏！'}</strong><div style="margin:6px 0 10px;">${item.exp}</div><button class="primary-btn" onclick="fIdx++; renderFact();">${fIdx + 1 < factData.length ? '下一题 →' : '查看通关结果 →'}</button>`;
+    fb.innerHTML = `<strong>${ok ? '🎉 火眼金睛！+10 分' : '😅 小心被带节奏！'}</strong><div style="margin:6px 0 10px;">${item.exp}</div><button class="primary-btn" onclick="fIdx++; renderFact();">${fIdx + 1 < factData.length ? '下一题 →' : '查看结果 →'}</button>`;
     document.getElementById('gstat-fact').textContent = `${fIdx + 1}/${factData.length}`;
   }
 
   function renderReply() {
     const box = document.getElementById('panel-reply');
     if (rIdx >= replyData.length) {
-      box.innerHTML = `<div class="game-done"><h3>🎉 恭喜完成《高情商群组应对挑战》！</h3><p>本关得分：<strong>${state.scores.reply} / 30</strong>！去下方完成「25 分数字自主力体检」，即可点亮最后一枚徽章并下载通关证书！</p><button class="primary-btn" onclick="resetGame('reply')">↻ 再玩一次</button></div>`;
+      box.innerHTML = `<div class="game-done"><h3>🎉 完成《高情商群组应对》！</h3><p>本关得分：<strong>${state.scores.reply} / 30</strong>，快到下方完成体检、填 Gmail 并输出你的 PDF 证书吧！</p><button class="primary-btn" onclick="resetGame('reply')">↻ 再玩一次</button></div>`;
       return;
     }
     const item = replyData[rIdx];
-    box.innerHTML = `
-      <div class="game-status-bar">
-        <span>第 ${rIdx + 1} / ${replyData.length} 题</span>
-        <div class="prog-track"><div class="prog-fill" style="width:${(rIdx / replyData.length) * 100}%"></div></div>
-        <span>得分：${state.scores.reply}</span>
-      </div>
-      <div class="game-prompt-box">
-        <div style="font-size:17px; font-weight:800; color:var(--navy);">${item.title}</div>
-      </div>
-      <div class="opt-list">
-        ${item.opts.map((o, i) => `<button class="opt-btn" onclick="ansReply(${i}, this)">${String.fromCharCode(65 + i)}. ${o.t}</button>`).join('')}
-      </div>
-      <div class="feedback-box" id="fb-reply"></div>
-    `;
+    box.innerHTML = `<div class="game-status-bar"><span>第 ${rIdx + 1} / ${replyData.length} 题</span><div class="prog-track"><div class="prog-fill" style="width:${(rIdx / replyData.length) * 100}%"></div></div><span>得分：${state.scores.reply}</span></div><div class="game-prompt-box"><div style="font-size:17px; font-weight:800; color:var(--navy);">${item.title}</div></div><div class="opt-list">${item.opts.map((o, i) => `<button class="opt-btn" onclick="ansReply(${i})">${String.fromCharCode(65 + i)}. ${o.t}</button>`).join('')}</div><div class="feedback-box" id="fb-reply"></div>`;
   }
-  function ansReply(idx, btn) {
-    const item = replyData[rIdx];
-    const picked = item.opts[idx];
+  function ansReply(idx) {
+    const item = replyData[rIdx], picked = item.opts[idx];
+    state.log.reply.push(`Q${rIdx+1}: ${picked.ok ? '✅' : '❌'} (选:${String.fromCharCode(65+idx)})`);
     document.querySelectorAll('#panel-reply .opt-btn').forEach((b, i) => {
       b.disabled = true;
       if (item.opts[i].ok) b.classList.add('correct');
@@ -1447,7 +1109,7 @@
   }
 
   function resetGame(type) {
-    state.scores[type] = 0;
+    state.scores[type] = 0; state.log[type] = [];
     if (type === 'phish') { pIdx = 0; document.getElementById('gstat-phish').textContent = `0/${phishData.length}`; renderPhish(); }
     if (type === 'ai') { aIdx = 0; document.getElementById('gstat-ai').textContent = `0/${aiData.length}`; renderAI(); }
     if (type === 'fact') { fIdx = 0; document.getElementById('gstat-fact').textContent = `0/${factData.length}`; renderFact(); }
@@ -1455,7 +1117,7 @@
     updateTotalScore();
   }
 
-  // ==================== PART 4: 25-PT CHECK & CERTIFICATE ====================
+  // ==================== CHECKLIST & PASSPORT ====================
   const checkItems = [
     ['1. 深度专注力', '温习功课时能主动开启勿扰或把手机放远，不被提示音打断'],
     ['2. 留白耐受力', '等车、排队或休息 5 分钟时，能放松观察周围，不立刻低头掏手机'],
@@ -1463,148 +1125,144 @@
     ['4. 社交松弛感', '发动态是为了记录美好日常，不因为点赞少而焦虑或与人攀比'],
     ['5. 离线安全感', '出门没带充电宝或短暂没网络时，依然能淡定充实地过完半天']
   ];
-
   function renderChecklist() {
     document.getElementById('check-list').innerHTML = checkItems.map((it, qi) => `
       <div class="check-item">
         <div class="check-text"><strong>${it[0]}</strong><span>${it[1]}（1 分 = 几乎做不到，5 分 = 完全做得到）</span></div>
-        <div class="rate-pills" id="rp-${qi}">
-          ${[1,2,3,4,5].map(v => `<button class="rate-btn" onclick="setCheck(${qi}, ${v}, this)">${v}</button>`).join('')}
-        </div>
-      </div>
-    `).join('');
+        <div class="rate-pills" id="rp-${qi}">${[1,2,3,4,5].map(v => `<button class="rate-btn" onclick="setCheck(${qi}, ${v}, this)">${v}</button>`).join('')}</div>
+      </div>`).join('');
   }
-
   function setCheck(qi, val, btn) {
     state.check[qi] = val;
     document.querySelectorAll(`#rp-${qi} .rate-btn`).forEach(b => b.classList.remove('sel'));
-    btn.classList.add('sel');
-    playTone(440 + val * 55, 0.06);
+    btn.classList.add('sel'); playTone(440 + val * 55, 0.06);
     if (state.check.every(x => x > 0)) earnStamp('reply');
     refreshPassport();
   }
-
   function getTier(sum) {
-    if (sum >= 21) return '🌟 Creator Mode · 数字领航者';
-    if (sum >= 16) return '🧭 Intentional User · 清醒掌舵手';
-    if (sum >= 10) return '📱 Autopilot Scroller · 惯性滑屏族';
-    return '🔔 Digital Reset · 重新出发中';
+    if (sum >= 21) return 'Creator Mode · 数字领航者';
+    if (sum >= 16) return 'Intentional User · 清醒掌舵手';
+    if (sum >= 10) return 'Autopilot Scroller · 惯性滑屏族';
+    return 'Digital Reset · 重新出发中';
   }
-
   function refreshPassport() {
     const name = document.getElementById('stu-name').value.trim() || '未署名同学';
     const cls = document.getElementById('stu-class').value.trim() || '请输入班级';
+    const gmail = document.getElementById('stu-gmail').value.trim();
     document.getElementById('ps-holder').textContent = name;
-    document.getElementById('ps-class').textContent = cls;
-
-    const done = state.check.every(x => x > 0);
-    const sum = state.check.reduce((a, b) => a + b, 0);
+    document.getElementById('ps-class').textContent = gmail ? `${cls} · ${gmail}` : cls;
+    const done = state.check.every(x => x > 0), sum = state.check.reduce((a, b) => a + b, 0);
     document.getElementById('ps-check-score').textContent = sum > 0 ? `${sum} / 25` : '-- / 25';
     document.getElementById('pass-tier').textContent = done ? getTier(sum) : '请完成全部 5 项体检';
-
-    const map = [
-      ['time', '⏱️ 时间觉醒'],
-      ['phish', '🎣 防骗侦探'],
-      ['ai', '🚦 AI 红绿灯'],
-      ['fact', '🔍 谣言粉碎'],
-      ['reply', '💬 礼仪与自测']
-    ];
+    const map = [['time','时间觉醒'],['phish','防骗侦探'],['ai','AI 红绿灯'],['fact','谣言粉碎'],['reply','礼仪与自测']];
     document.getElementById('ps-badges').innerHTML = map.map(([k, lbl]) =>
-      `<span class="stamp ${state.stamps[k] ? 'earned' : ''}">${state.stamps[k] ? '✅ ' : '⬜ '}${lbl}</span>`
+      `<span class="p-badge ${state.stamps[k] ? 'on' : ''}">${state.stamps[k] ? '✓' : '○'} ${lbl}</span>`
     ).join('');
   }
 
-  // Generate Downloadable PNG Passport Certificate
-  function downloadCertificate() {
-    const name = document.getElementById('stu-name').value.trim() || '新民同学';
-    const cls = document.getElementById('stu-class').value.trim() || '2027 级';
+  // ==================== BUILD SUMMARY & SUBMIT TO GOOGLE SHEET + GMAIL ====================
+  function buildPayload() {
+    const name = document.getElementById('stu-name').value.trim();
+    const className = document.getElementById('stu-class').value.trim();
+    const studentId = document.getElementById('stu-id').value.trim();
+    const gmail = document.getElementById('stu-gmail').value.trim();
     const totalGame = state.scores.phish + state.scores.ai + state.scores.fact + state.scores.reply;
-    const sumCheck = state.check.reduce((a, b) => a + b, 0);
-    const tier = state.check.every(x => x > 0) ? getTier(sumCheck) : '2027 数字素养探索者';
+    const checkScore = state.check.reduce((a, b) => a + b, 0);
+    const tier = state.check.every(x => x > 0) ? getTier(checkScore) : '探索进行中';
     const badgesCount = Object.values(state.stamps).filter(Boolean).length;
-    const today = new Date().toISOString().slice(0, 10);
 
-    const canvas = document.createElement('canvas');
-    canvas.width = 1200;
-    canvas.height = 720;
-    const ctx = canvas.getContext('2d');
+    const answersPlain = [
+      `姓名：${name || '未填'}｜班级：${className || '未填'}｜学号：${studentId || '-'}｜Gmail：${gmail || '未填'}`,
+      `徽章：${badgesCount}/5｜游戏总分：${totalGame}/220｜自主力体检：${checkScore}/25（${tier}）`,
+      `• 防骗找茬 (${state.scores.phish}/60)：${state.log.phish.join(' | ') || '未完成'}`,
+      `• AI 红绿灯 (${state.scores.ai}/80)：${state.log.ai.join(' | ') || '未完成'}`,
+      `• 谣言粉碎 (${state.scores.fact}/50)：${state.log.fact.join(' | ') || '未完成'}`,
+      `• 高情商应对 (${state.scores.reply}/30)：${state.log.reply.join(' | ') || '未完成'}`
+    ].join('\n');
 
-    const grad = ctx.createLinearGradient(0, 0, 1200, 720);
-    grad.addColorStop(0, '#072b2d');
-    grad.addColorStop(0.55, '#0f3d3e');
-    grad.addColorStop(1, '#1e3a8a');
-    ctx.fillStyle = grad;
-    ctx.fillRect(0, 0, 1200, 720);
+    return {
+      name, className, studentId, gmail, badgesCount,
+      scorePhish: state.scores.phish, scoreAI: state.scores.ai,
+      scoreFact: state.scores.fact, scoreReply: state.scores.reply,
+      totalGame, checkScore, tier, answersPlain,
+      answersSummary: JSON.stringify(state.log)
+    };
+  }
 
-    // Gold border
-    ctx.strokeStyle = '#f59e0b';
-    ctx.lineWidth = 10;
-    ctx.strokeRect(28, 28, 1144, 664);
-    ctx.strokeStyle = 'rgba(94, 234, 212, 0.45)';
-    ctx.lineWidth = 2;
-    ctx.strokeRect(46, 46, 1108, 628);
+  function showStatus(msg, type) {
+    const el = document.getElementById('submit-status');
+    el.className = 'submit-status show ' + type;
+    el.innerHTML = msg;
+  }
 
-    ctx.textAlign = 'center';
-    ctx.fillStyle = '#5eead4';
-    ctx.font = 'bold 22px "Microsoft YaHei", sans-serif';
-    ctx.fillText('DIGITAL CITIZEN PASSPORT · 2027', 600, 112);
+  async function submitToGoogleSheet() {
+    const payload = buildPayload();
+    if (!payload.name || !payload.className) {
+      showStatus('⚠️ 请先填写 <strong>学生姓名</strong> 和 <strong>班级</strong>！', 'err');
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.gmail)) {
+      showStatus('⚠️ 请填写有效的 <strong>Gmail 电子邮箱</strong>（用于接收你的成绩与作答副本）！', 'err');
+      return;
+    }
 
-    ctx.fillStyle = '#ffffff';
-    ctx.font = 'bold 46px "Microsoft YaHei", sans-serif';
-    ctx.fillText('2027 数字公民通关护照', 600, 180);
+    if (!SUBMISSION_CONFIG.APPS_SCRIPT_URL) {
+      navigator.clipboard?.writeText(payload.answersPlain).catch(() => {});
+      showStatus('💡 老师尚未填入 Google 表格 Web App URL（已为你自动<strong>复制完整成绩与作答明细</strong>！你也可以直接点击下方「🏆 预览并输出 PDF 证书」保存成果）。', 'info');
+      return;
+    }
 
-    ctx.fillStyle = '#fde68a';
-    ctx.font = 'bold 54px "Microsoft YaHei", sans-serif';
-    ctx.fillText(name, 600, 290);
+    const btn = document.getElementById('submit-btn');
+    btn.disabled = true; btn.textContent = '⏳ 正在提交并寄送 Gmail...';
+    try {
+      await fetch(SUBMISSION_CONFIG.APPS_SCRIPT_URL, {
+        method: 'POST', mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      showStatus(`✅ 提交成功！成绩已记录至老师表格，并已将一份完整作答副本发送至 <strong>${payload.gmail}</strong>（请检查收件箱或垃圾邮件箱）。`, 'ok');
+      fireConfetti(80); playSuccess();
+    } catch (e) {
+      showStatus('⚠️ 网络提交失败，请检查网络或点击「📋 复制我的作答记录」发给老师。', 'err');
+    } finally {
+      btn.disabled = false; btn.textContent = '📨 提交资料并寄送副本至 Gmail';
+    }
+  }
 
-    ctx.fillStyle = '#e2e8f0';
-    ctx.font = '28px "Microsoft YaHei", sans-serif';
-    ctx.fillText(`班级：${cls}    ｜    称号：${tier}`, 600, 350);
-
-    // Stat boxes
-    const stats = [
-      ['获得徽章', `${badgesCount} / 5 枚`],
-      ['互动游戏总分', `${totalGame} / 220`],
-      ['自主力体检', `${sumCheck} / 25`]
-    ];
-    stats.forEach((s, i) => {
-      const bx = 135 + i * 330;
-      ctx.fillStyle = 'rgba(255,255,255,0.12)';
-      ctx.fillRect(bx, 410, 270, 120);
-      ctx.strokeStyle = 'rgba(255,255,255,0.28)';
-      ctx.strokeRect(bx, 410, 270, 120);
-      ctx.fillStyle = '#fde68a';
-      ctx.font = 'bold 36px "Microsoft YaHei", sans-serif';
-      ctx.fillText(s[1], bx + 135, 468);
-      ctx.fillStyle = '#ccfbf1';
-      ctx.font = '20px "Microsoft YaHei", sans-serif';
-      ctx.fillText(s[0], bx + 135, 505);
+  function copySummary() {
+    const text = buildPayload().answersPlain;
+    navigator.clipboard.writeText(text).then(() => {
+      showStatus('✅ 已复制你的完整成绩与作答明细！可直接粘贴至 Google Form 或发给老师留档。', 'ok');
+      playTone(660, 0.1);
     });
+  }
 
-    ctx.fillStyle = '#cbd5e1';
-    ctx.font = '21px "Microsoft YaHei", sans-serif';
-    ctx.fillText('Own Your Tech, Don’t Let Tech Own You.  ·  Learn · Build · Ship', 600, 595);
+  // ==================== CERTIFICATE MODAL ====================
+  function openCertificateModal() {
+    const p = buildPayload();
+    const today = new Date().toISOString().slice(0, 10);
+    const serial = `CERT-SMAS-2027-${Math.random().toString(36).slice(2, 6).toUpperCase()}`;
 
-    ctx.fillStyle = '#94a3b8';
-    ctx.font = '19px "Microsoft YaHei", sans-serif';
-    ctx.fillText(`亚罗士打新民独中 电脑资讯科 & 电脑资讯社    |    完成日期：${today}`, 600, 640);
+    document.getElementById('cert-name').textContent = p.name || '新民同学';
+    document.getElementById('cert-meta').textContent = `班级：${p.className || '2027 级'}${p.studentId ? ' ｜ 学号：' + p.studentId : ''}${p.gmail ? ' ｜ 邮箱：' + p.gmail : ''}`;
+    document.getElementById('cert-date').textContent = today;
+    document.getElementById('cert-serial').textContent = serial;
+    document.getElementById('cert-scores').innerHTML = `
+      <span class="cert-score-pill gold">🏅 ${p.tier}</span>
+      <span class="cert-score-pill">🎖️ 徽章 ${p.badgesCount} / 5</span>
+      <span class="cert-score-pill">🎮 游戏总分 ${p.totalGame} / 220</span>
+      <span class="cert-score-pill">🧭 自主力体检 ${p.checkScore} / 25</span>
+    `;
 
-    const a = document.createElement('a');
-    a.download = `2027_数字公民通关护照_${name}.png`;
-    a.href = canvas.toDataURL('image/png');
-    a.click();
-    fireConfetti(90);
-    playSuccess();
+    document.getElementById('cert-modal').classList.add('open');
+    fireConfetti(70); playSuccess();
+  }
+  function closeCertificateModal() {
+    document.getElementById('cert-modal').classList.remove('open');
   }
 
   // ==================== INIT ====================
-  updateSim();
-  renderPhish();
-  renderAI();
-  renderFact();
-  renderReply();
-  renderChecklist();
-  refreshPassport();
+  updateSim(); renderPhish(); renderAI(); renderFact(); renderReply(); renderChecklist(); refreshPassport();
 </script>
 
 </body>
